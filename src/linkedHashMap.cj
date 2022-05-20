@@ -50,10 +50,10 @@ public class LinkedHashMap<K, V> <: Map<K, V> where K <: Hashable & Equatable<K>
      *
      * @param index of Int64
      *
-     * @return Type of Option<K*V>
+     * @return Type of Option<(K,V)>
      * @since 0.28.4
      */
-    public func getI(index: Int64): Option<K*V> {
+    public func getI(index: Int64): Option<(K,V)> {
         let key: K = this.list.get(index)
         return (key, this.map[key])
     }
@@ -108,12 +108,12 @@ public class LinkedHashMap<K, V> <: Map<K, V> where K <: Hashable & Equatable<K>
     /**
      * The Function is putAll
      *
-     * @param elements of Collection<K*V>
+     * @param elements of Collection<(K,V)>
      *
      * @return Type of Unit
      * @since 0.28.4
      */
-    public func putAll(elements: Collection<K * V>): Unit {
+    public func putAll(elements: Collection<(K,V)>): Unit {
         lock.lock()
         try {
             for ((k,v) in elements) {
@@ -279,15 +279,15 @@ public class LinkedHashMap<K, V> <: Map<K, V> where K <: Hashable & Equatable<K>
         return this.size() == 0
     }
 
-    public func iterator(): Iterator<K*V> {
+    public func iterator(): Iterator<(K,V)> {
         return LinkedHashMapIterator<K, V>(this.list.iterator(), this.map)
     }
 }
 
 /**
- * The class is LinkedHashMapIterator<K, V> inherited from Iterator<K*V> where K <: Hashable & Equatable<K>
+ * The class is LinkedHashMapIterator<K, V> inherited from Iterator<(K,V)> where K <: Hashable & Equatable<K>
  */
-public class LinkedHashMapIterator<K, V> <: Iterator<K*V> where K <: Hashable & Equatable<K> {
+public class LinkedHashMapIterator<K, V> <: Iterator<(K,V)> where K <: Hashable & Equatable<K> {
     let it: Iterator<K>
     let map: HashMap<K, V>
     /**
@@ -303,7 +303,7 @@ public class LinkedHashMapIterator<K, V> <: Iterator<K*V> where K <: Hashable & 
         this.map = map
     }
 
-    public func next(): Option<K*V> {
+    public func next(): Option<(K,V)> {
         match (it.next()) {
             case Some(v) =>
                 return (v, this.map[v])
@@ -311,7 +311,7 @@ public class LinkedHashMapIterator<K, V> <: Iterator<K*V> where K <: Hashable & 
         }
     }
 
-    public func iterator(): Iterator<K*V> {
+    public func iterator(): Iterator<(K,V)> {
         this
     }
 }
