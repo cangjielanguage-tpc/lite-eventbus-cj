@@ -1,5 +1,5 @@
 <p align="center">
-<img src="./doc/assets/logo.png" width="30%" >
+<img src="./doc/assets/logo.png" width="60%" >
 </p>
 
 <p align="center">
@@ -14,21 +14,19 @@
 
 ## <img alt="" src="./doc/assets/readme-icon-introduction.png" style="display: inline-block;" width=3%/>介绍
 
-介绍库或者框架符合的标准，应用领域，解决什么问题。有哪些主要的特点，与同类库相比有哪些优点。
+一款发布/订阅事件总线框架。将事件的接受者和发送者分开，简化了组件之间的通信，使用简单，效率高，体积小。
 
 ### 特性
 
-- 🚀 特性1
+- 🚀 轻量 （大概 50k 的jar包）
 
-- 🚀 特性2
+- 🚀 有诸多高级特性，例如多种类型的线程模式，subscriber的优先级，等等
 
-- 💪 特性3
+- 💪 很好的应用于Activity之间，Fragment之间，后台线程之间的通信，避免使用intent或者handler所带来的复杂度
 
-- 🛠️ 特性4
+- 🛠️ 可以避免复杂的，易于出错的依赖和生命周期问题
 
-- 🌍 特性5
-
-- 💡  特性6
+- 🌍 速度快，尤其是在做了优化之后
 
 ### 路线
 
@@ -46,11 +44,10 @@
 <img src="./doc/assets/framework.png" width="60%" >
 </p>
 
-- 功能1介绍
+- 解耦事件的发送者和接收者
 
-- 功能2介绍
+- 简化组件之间的通信
 
-- 功能3介绍
 
 ### 源码目录
 
@@ -78,22 +75,22 @@
 
 主要是核心类和成员函数说明
 
-#### class xxx
+#### class EventBus
 
-##### func yyy
+##### func subscribe
 
-成员函数功能描述
+订阅事件
 
 ```cangjie
-func yyy(): Unit
+func subscribe(): Unit
 ```
 
-##### func zzz
+##### func publish
 
-成员函数功能描述
+发布事件
 
 ```cangjie
-func zzz(): Unit
+func publish(): Unit
 ```
 
 #### class xxx
@@ -154,4 +151,4 @@ xxx
 
 主要写参与贡献的人以及个人主页链接
 
-[@chinesebear](https://gitee.com/chinesebear)
+[@chinesebear](https://gitee.com/chinesebear)[@Thanksyjj](https://gitee.com/Thanksyjj)[@liyanqing14](https://gitee.com/liyanqing14)
