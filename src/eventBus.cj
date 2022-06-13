@@ -1,17 +1,16 @@
 package eventbus
 
-public class EventBus {
-    private let eventObject = LinkedHashMap<String, LinkedList<()->Unit>>()
+public class EventBus<T> {
+    private let eventObject = LinkedHashMap<String, LinkedList<(T)->Unit>>()
 
     public init(){}
 
     // 发布事件
-    public func publish(eventName: String): Unit{
+    public func publish(eventName: String, args: T): Unit{
         try {
-            let callbacklist = this.eventObject[eventName];
             // 执行每一个回调函数
-            for(callback in callbacklist){
-                callback();
+            for(fn in this.eventObject[eventName]){
+                fn(args)
             }
         }
         catch (e: Exception) {
@@ -22,10 +21,10 @@ public class EventBus {
     }
 
     // 订阅事件
-    public func subscribe(eventName: String, callback: ()-> Unit): Unit{
+    public func subscribe(eventName: String, callback: (T)->Unit): Unit{
 
         if(!this.eventObject.contains(eventName)){
-            let list = LinkedList<()-> Unit>()
+            let list = LinkedList<(T)->Unit>()
             list.append(callback)
             this.eventObject.put(eventName, list)
             ()

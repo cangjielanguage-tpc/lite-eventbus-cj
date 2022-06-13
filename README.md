@@ -60,7 +60,8 @@
 │   ├── proposal.md
 │   └── xxx_lib.md 
 ├── src
-│   └── Template.cj
+│    ├── eventBus.cj
+│    └── linkedHashMap.cj
 └── test   
     ├── HLT
     ├── LLT
@@ -82,7 +83,7 @@
 订阅事件
 
 ```cangjie
-func subscribe(): Unit
+func subscribe(eventName: String, callback: (T)->Unit): Unit
 ```
 
 ##### func publish
@@ -90,7 +91,7 @@ func subscribe(): Unit
 发布事件
 
 ```cangjie
-func publish(): Unit
+func publish(eventName: String, args: T): Unit
 ```
 
 #### class xxx

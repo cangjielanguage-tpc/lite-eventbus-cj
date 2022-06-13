@@ -4,15 +4,15 @@
 import eventbus.*
 
 main () {
-    let eventbus = EventBus()
+    let eventbus = EventBus<String>()
 
-    func A(): Unit {
-        println("模块A")
+    func A(str: String): Unit {
+        println("模块A: " + str)
     }
-    func B(): Unit {
+    func B(str: String): Unit {
         println("模块B")
     }
-    func C(): Unit {
+    func C(str: String): Unit {
         println("模块C")
     }
 
@@ -22,5 +22,5 @@ main () {
     eventbus.subscribe("eventX", C)
 
     // 发布事件 eventX
-    eventbus.publish("eventX")
+    eventbus.publish("eventX", "hello")
 }
