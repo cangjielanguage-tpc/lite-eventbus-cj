@@ -1,0 +1,33 @@
+// EXEC: cjc lib.o %f -o a.out
+// EXEC: ./a.out
+
+import eventbus.*
+
+main () {
+    let eventbus = EventBus<String>()
+
+    func A(str: String): Unit {
+        println("模块A: " + str)
+    }
+    func B(str: String): Unit {
+        println("模块B")
+    }
+    func C(str: String): Unit {
+        println("模块C")
+    }
+
+    // 订阅事件 eventX
+    eventbus.subscribe("eventX", A)
+    eventbus.subscribe("eventX", B)
+    var subscribeId = eventbus.subscribe("eventX", C)
+
+    // 发布事件 eventX
+    eventbus.publish("eventX", "hello  1")
+
+    // 模块C 取消订阅
+    eventbus.unSubscribe("eventX", subscribeId)
+
+    // 再次发布事件 eventX
+    eventbus.publish("eventX", "hello  2")
+
+}
