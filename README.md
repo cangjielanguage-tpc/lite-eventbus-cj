@@ -78,20 +78,28 @@
 
 #### class EventBus
 
-##### func subscribe
-
-订阅事件
-
-```cangjie
-func subscribe(eventName: String, callback: (T)->Unit): Unit
-```
-
 ##### func publish
 
 发布事件
 
 ```cangjie
 func publish(eventName: String, args: T): Unit
+```
+
+##### func subscribe
+
+订阅事件
+
+```cangjie
+func subscribe(eventName: String, callback: (T)->Unit): Int64
+```
+
+##### func unSubscribe
+
+取消订阅事件
+
+```cangjie
+func unSubscribe(eventName: String, id: Int64): Unit
 ```
 
 #### class xxx

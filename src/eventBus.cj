@@ -1,16 +1,41 @@
+/*
+ * Copyright (c) Cangjie Library Team 2022-2022. All rights resvered.
+ */
+
+/**
+ * @file
+ * This file is about eventbus.
+ */
 package eventbus
 
 public class EventBus<T> {
-    private let eventObject = LinkedHashMap<String, LinkedList<(T)->Unit>>()
 
+    // Store event list.
+    private let eventObject = LinkedHashMap<String, HashMap<Int64,(T)->Unit>>()
+
+    // ID of the callback function list
+    private var callbackId: Int64 = 0
+
+    /*
+     * The Function is init constructor
+     *
+     * @since 0.29.3
+     */
     public init(){}
 
-    // 发布事件
+    /*
+     * The Function is publish events
+     *
+     * @param eventName of Event name
+     * @param args of Event content
+     *
+     * @since 0.29.3
+     */
     public func publish(eventName: String, args: T): Unit{
         try {
-            // 执行每一个回调函数
+            // Execute each callback function.
             for(fn in this.eventObject[eventName]){
-                fn(args)
+                fn[1](args)
             }
         }
         catch (e: Exception) {
@@ -20,17 +45,41 @@ public class EventBus<T> {
 
     }
 
-    // 订阅事件
-    public func subscribe(eventName: String, callback: (T)->Unit): Unit{
+    /*
+     * The Function is subscribe to events
+     *
+     * @param eventName of Event name
+     * @param callback of Event callbacks
+     *
+     * @since 0.29.3
+     */
+    public func subscribe(eventName: String, callback: (T)->Unit): Int64{
 
         if(!this.eventObject.contains(eventName)){
-            let list = LinkedList<(T)->Unit>()
-            list.append(callback)
+            let list = HashMap<Int64,(T)->Unit>()
+            list.put(callbackId, callback)
             this.eventObject.put(eventName, list)
-            ()
-        } else {
-            // 存储订阅者的回调函数
-            this.eventObject[eventName].append(callback)
+            return callbackId
         }
+
+        this.callbackId ++
+
+        // Store subscriber's callback function.
+        this.eventObject[eventName].put(this.callbackId, callback)
+
+        return this.callbackId
+        
+    }
+
+    /*
+     * The Function is unsubscribe from events
+     *
+     * @param eventName of Event name
+     * @param id of the unsubscribed event
+     *
+     * @since 0.29.3
+     */
+    public func unSubscribe(eventName: String, id: Int64): Unit{
+        this.eventObject[eventName].remove(id)
     }
 }
