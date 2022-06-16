@@ -113,4 +113,22 @@ public class EventBus<T> {
         // Store subscriber's callback function.
         this.eventObject[eventName].put(this.callbackId, callback)
     }
+
+    /*
+     * The Function is clear
+     *
+     * @param eventName of Event name
+     *
+     * @since 0.29.3
+     */
+    public func clear(eventName: String): Unit{
+        // No event name is provided. All events are cleared by default.
+        if(!this.eventObject.contains(eventName)){
+            this.eventObject.clear()
+            return
+        }
+
+        // Clear specified events.
+        this.eventObject.remove(eventName)
+    }
 }

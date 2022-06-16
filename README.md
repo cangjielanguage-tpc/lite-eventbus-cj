@@ -110,6 +110,14 @@ func unSubscribe(eventName: String, id: Int64): Unit
 func subscribeOnce(eventName: String, callback: (T)-> Unit): Unit
 ```
 
+##### func clear
+
+清除事件
+
+```cangjie
+func clear(eventName: String): Unit
+```
+
 #### class xxx
 
 ##### func yyy
