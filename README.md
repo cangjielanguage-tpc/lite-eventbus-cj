@@ -102,6 +102,14 @@ func subscribe(eventName: String, callback: (T)->Unit): Int64
 func unSubscribe(eventName: String, id: Int64): Unit
 ```
 
+##### func subscribeOnce
+
+只订阅一次事件
+
+```cangjie
+func subscribeOnce(eventName: String, callback: (T)-> Unit): Unit
+```
+
 #### class xxx
 
 ##### func yyy

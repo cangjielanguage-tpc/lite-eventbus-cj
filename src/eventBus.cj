@@ -13,8 +13,11 @@ public class EventBus<T> {
     // Store event list.
     private let eventObject = LinkedHashMap<String, HashMap<Int64,(T)->Unit>>()
 
-    // ID of the callback function list
+    // ID of the callback function list.
     private var callbackId: Int64 = 0
+
+    // Subscribe only once flag.
+    private var flagOnce: HashMap<Int64, Bool> = HashMap<Int64, Bool>()
 
     /*
      * The Function is init constructor
@@ -36,6 +39,11 @@ public class EventBus<T> {
             // Execute each callback function.
             for(fn in this.eventObject[eventName]){
                 fn[1](args)
+            }
+            for(id in flagOnce){
+                if(id[1]){
+                    this.eventObject[eventName].remove(id[0])
+                }
             }
         }
         catch (e: Exception) {
@@ -63,6 +71,7 @@ public class EventBus<T> {
         }
 
         this.callbackId ++
+        this.flagOnce.put(this.callbackId, false)
 
         // Store subscriber's callback function.
         this.eventObject[eventName].put(this.callbackId, callback)
@@ -81,5 +90,27 @@ public class EventBus<T> {
      */
     public func unSubscribe(eventName: String, id: Int64): Unit{
         this.eventObject[eventName].remove(id)
+    }
+
+    /*
+     * The Function is subscribe only once
+     *
+     * @param eventName of Event name
+     * @param callback of Event callbacks
+     *
+     * @since 0.29.3
+     */
+    public func subscribeOnce(eventName: String, callback: (T)-> Unit): Unit{
+        if(!this.eventObject.contains(eventName)){
+            let list = HashMap<Int64,(T)->Unit>()
+            list.put(callbackId, callback)
+            this.eventObject.put(eventName, list)
+        }
+
+        this.callbackId ++
+        this.flagOnce.put(this.callbackId, true)
+
+        // Store subscriber's callback function.
+        this.eventObject[eventName].put(this.callbackId, callback)
     }
 }
