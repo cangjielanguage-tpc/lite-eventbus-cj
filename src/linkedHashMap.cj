@@ -4,7 +4,8 @@
  */
 
 /**
- * @file The file declars the LinkedHashMap class.
+ * @file
+ * The file declars the LinkedHashMap class.
  */
 
 package eventbus
@@ -14,6 +15,8 @@ from std import sync.*
 
 /**
  * The class is LinkedHashMap<K, V> inherited from Map<K, V> where K <: Hashable & Equatable<K>
+ * @author Thanksyjj
+ * @since 0.29.3
  */
 public class LinkedHashMap<K, V> <: Map<K, V> where K <: Hashable & Equatable<K> {
     private let map: HashMap<K, V>
@@ -22,7 +25,6 @@ public class LinkedHashMap<K, V> <: Map<K, V> where K <: Hashable & Equatable<K>
 
     /**
      * The Function is init constructor
-     *
      *
      * @since 0.28.4
      */
@@ -200,7 +202,6 @@ public class LinkedHashMap<K, V> <: Map<K, V> where K <: Hashable & Equatable<K>
     /**
      * The Function is clone
      *
-     *
      * @return Type of Map<K, V>
      * @since 0.28.4
      */
@@ -247,7 +248,6 @@ public class LinkedHashMap<K, V> <: Map<K, V> where K <: Hashable & Equatable<K>
     /**
      * The Function is values
      *
-     *
      * @return Type of Values<V>
      * @since 0.28.4
      */
@@ -256,7 +256,6 @@ public class LinkedHashMap<K, V> <: Map<K, V> where K <: Hashable & Equatable<K>
         }
     /**
      * The Function is size
-     *
      *
      * @return Type of Int64
      * @since 0.28.4
@@ -270,7 +269,6 @@ public class LinkedHashMap<K, V> <: Map<K, V> where K <: Hashable & Equatable<K>
 
     /**
      * The Function is isEmpty
-     *
      *
      * @return Type of Bool
      * @since 0.28.4
@@ -286,6 +284,8 @@ public class LinkedHashMap<K, V> <: Map<K, V> where K <: Hashable & Equatable<K>
 
 /**
  * The class is LinkedHashMapIterator<K, V> inherited from Iterator<(K,V)> where K <: Hashable & Equatable<K>
+ * @author Thanksyjj
+ * @since 0.29.3
  */
 public class LinkedHashMapIterator<K, V> <: Iterator<(K,V)> where K <: Hashable & Equatable<K> {
     let it: Iterator<K>
@@ -303,6 +303,13 @@ public class LinkedHashMapIterator<K, V> <: Iterator<(K,V)> where K <: Hashable 
         this.map = map
     }
 
+    /**
+     * The Function is next
+     *
+     * @return Option<(K,V)>
+     *
+     * @since 0.28.4
+     */
     public func next(): Option<(K,V)> {
         match (it.next()) {
             case Some(v) =>
@@ -311,6 +318,13 @@ public class LinkedHashMapIterator<K, V> <: Iterator<(K,V)> where K <: Hashable 
         }
     }
 
+    /**
+     * The Function is iterator
+     *
+     * @return Iterator<(K,V)>
+     *
+     * @since 0.28.4
+     */
     public func iterator(): Iterator<(K,V)> {
         this
     }
@@ -338,7 +352,6 @@ public class LinkedList<T> <: Collection<T> {
     /**
      * The Function is init constructor
      *
-     *
      * @since 0.28.4
      */
     public init() {}
@@ -355,7 +368,6 @@ public class LinkedList<T> <: Collection<T> {
 
     /**
      * The Function is clear
-     *
      *
      * @return Type of Unit
      */
@@ -525,7 +537,6 @@ public class LinkedList<T> <: Collection<T> {
 
     /**
      * Remove last element
-     *
      *
      * @return The return type of T
      * @since 0.28.4
@@ -715,7 +726,6 @@ public class LinkedListIterator<T> <: Iterator<T> {
     /**
      * The Function is next
      *
-     *
      * @return Type of ?T
      * @since 0.28.4
      */
@@ -731,7 +741,6 @@ public class LinkedListIterator<T> <: Iterator<T> {
 
     /**
      * The Function is iterator
-     *
      *
      * @return Type of Iterator<T>
      * @since 0.28.4
