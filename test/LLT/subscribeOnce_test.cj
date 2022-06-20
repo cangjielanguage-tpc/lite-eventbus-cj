@@ -19,6 +19,7 @@ main () {
     // 订阅事件 eventX
     eventbus.subscribe("eventX", A)
     eventbus.subscribeOnce("eventX", B)
+    eventbus.subscribeOnce("eventY", B)
     eventbus.subscribe("eventX", C)
 
     // 发布事件 eventX

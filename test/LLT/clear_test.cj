@@ -26,6 +26,7 @@ main () {
 
     // 清除事件 eventX
     eventbus.clear("eventX")
+    eventbus.clear("eventY")
 
     // 再次发布事件 eventX
     eventbus.publish("eventX", "hello  2")

@@ -8,6 +8,11 @@
  */
 package eventbus
 
+/**
+ * The class is EventBus<T>
+ * @author Thanksyjj
+ * @since 0.29.3
+ */
 public class EventBus<T> {
 
     // Store event list.

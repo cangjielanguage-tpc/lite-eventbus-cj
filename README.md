@@ -5,8 +5,8 @@
 <p align="center">
 <img alt="" src="https://img.shields.io/badge/release-v0.0.1-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/build-pass-brightgreen" style="display: inline-block;" />
-<img alt="" src="https://img.shields.io/badge/cjc-v0.28.4-brightgreen" style="display: inline-block;" />
-<img alt="" src="https://img.shields.io/badge/cjcov-90%25-brightgreen" style="display: inline-block;" />
+<img alt="" src="https://img.shields.io/badge/cjc-v0.29.3-brightgreen" style="display: inline-block;" />
+<img alt="" src="https://img.shields.io/badge/cjcov-94%25-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/project-open-brightgreen" style="display: inline-block;" />
 </p>
 
@@ -56,6 +56,7 @@
 ├── README.md
 ├── doc
 │   ├── assets     
+│   ├── cjcov     
 │   ├── design.md  
 │   ├── proposal.md
 │   └── xxx_lib.md 
@@ -68,13 +69,13 @@
     └── UT
 ```
 
-- `doc`是库的设计文档、提案、库的使用文档
+- `doc`是库的设计文档、提案、库的使用文档、LLT 用例覆盖率报告
 - `src`是库源码目录
 - `test`是存放测试用例，包括HLT用例、LLT 用例和UT用例
 
 ### 接口说明
 
-主要是核心类和成员函数说明
+主要是核心类和成员函数说明,详细见 [API](./doc/api.md)
 
 #### class EventBus
 
@@ -118,32 +119,6 @@ func subscribeOnce(eventName: String, callback: (T)-> Unit): Unit
 func clear(eventName: String): Unit
 ```
 
-#### class xxx
-
-##### func yyy
-
-成员函数功能描述
-
-```cangjie
-func yyy(): Unit
-```
-
-##### func zzz
-
-成员函数功能描述
-
-```cangjie
-func zzz(): Unit
-```
-
-#### func xxxx
-
-Top level函数功能描述
-
-```cangjie
-func xxxx(): Unit
-```
-
 ## <img alt="" src="./doc/assets/readme-icon-compile.png" style="display: inline-block;" width=3%/>编译执行
 
 ### 编译
@@ -155,7 +130,7 @@ cpm update
 cpm build
 ```
 
-### xx示例
+### 示例
 
 示例描述
 
