@@ -54,7 +54,6 @@ main () {
     println("clone: ${str4}") // 11=11,22=22,
 
     println("[]: ${map[11]}") //11
-    println("[]: ${map[11,11]}") //()
 
     println("keys: ${map.keys().size()}") //2
 

@@ -230,7 +230,7 @@ public class LinkedHashMap<K, V> <: Map<K, V> where K <: Hashable & Equatable<K>
      * @return Type of Unit
      * @since 0.28.4
      */
-    public operator func [](key: K, value: V): Unit {
+    public operator func [](key: K, value!: V): Unit {
         this.map[key] = value
     }
 

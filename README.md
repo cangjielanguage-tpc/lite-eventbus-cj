@@ -5,7 +5,7 @@
 <p align="center">
 <img alt="" src="https://img.shields.io/badge/release-v0.0.1-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/build-pass-brightgreen" style="display: inline-block;" />
-<img alt="" src="https://img.shields.io/badge/cjc-v0.29.3-brightgreen" style="display: inline-block;" />
+<img alt="" src="https://img.shields.io/badge/cjc-v0.30.4-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/cjcov-94%25-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/project-open-brightgreen" style="display: inline-block;" />
 </p>
@@ -18,13 +18,11 @@
 
 ### 特性
 
-- 🚀 轻量 （大概 50k 的jar包）
+- 🚀 简单但功能强大：EventBus是一个小型库，具有超级容易学习的API。
 
-- 🚀 有诸多高级特性，例如多种类型的线程模式，subscriber的优先级，等等
+- 💪 事件和订阅程序继承：在EventBus中，面向对象范式应用于事件和订阅程序类。假设事件类A是B的超类。B类型的已发布事件也将被发布给对A感兴趣的订阅者。
 
-- 💪 很好的应用于Activity之间，Fragment之间，后台线程之间的通信，避免使用intent或者handler所带来的复杂度
-
-- 🛠️ 可以避免复杂的，易于出错的依赖和生命周期问题
+- 🛠️ 可配置：要根据您的需求调整EventBus，您可以使用建造者模式(builder pattern)调整它的行为。
 
 - 🌍 速度快，尤其是在做了优化之后
 
