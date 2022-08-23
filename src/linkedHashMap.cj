@@ -231,7 +231,8 @@ public class LinkedHashMap<K, V> <: Map<K, V> where K <: Hashable & Equatable<K>
      * @since 0.28.4
      */
     public operator func [](key: K, value!: V): Unit {
-        this.map[key] = value
+        this.put(key, value)
+        return
     }
 
     /**
@@ -262,7 +263,7 @@ public class LinkedHashMap<K, V> <: Map<K, V> where K <: Hashable & Equatable<K>
      */
     public func size(): Int64 {
         if (this.list.size() != this.map.size()) {
-            throw Exception()
+            throw RuntimeException("Internal error, inconsistent set size.")
         }
         return this.list.size()
     }
@@ -298,7 +299,7 @@ public class LinkedHashMapIterator<K, V> <: Iterator<(K,V)> where K <: Hashable 
      *
      * @since 0.28.4
      */
-    public init(list: Iterator<K>, map: HashMap<K, V>) {
+    init(list: Iterator<K>, map: HashMap<K, V>) {
         this.it = list
         this.map = map
     }
@@ -498,6 +499,8 @@ public class LinkedList<T> <: Collection<T> {
             throw IndexOutOfBoundsException()
         }
         if (index == 0) {
+            linkFirst(element)
+        } else if (index == mySize - 1) {
             linkLast(element)
         } else {
             linkBefore(element, at(index))
