@@ -40,22 +40,15 @@ public class EventBus<T> {
      * @since 0.29.3
      */
     public func publish(eventName: String, args: T): Unit{
-        try {
-            // Execute each callback function.
-            for(fn in this.eventObject[eventName]){
-                fn[1](args)
-            }
-            for(id in flagOnce){
-                if(id[1]){
-                    this.eventObject[eventName].remove(id[0])
-                }
+        // Execute each callback function.
+        for(fn in this.eventObject[eventName]){
+            fn[1](args)
+        }
+        for(id in flagOnce){
+            if(id[1]){
+                this.eventObject[eventName].remove(id[0])
             }
         }
-        catch (e: Exception) {
-            println(e)
-            println(eventName + "Not found!")
-        }
-
     }
 
     /*
