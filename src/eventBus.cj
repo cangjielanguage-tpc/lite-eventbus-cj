@@ -87,7 +87,10 @@ public class EventBus<T> {
      * @since 0.29.3
      */
     public func unSubscribe(eventName: String, id: Int64): Unit{
-        this.eventObject[eventName].remove(id)
+        match (this.eventObject[eventName].remove(id)) {
+            case Some(v) => return ()
+            case None => throw NoneValueException("none key ${id}")
+        }
     }
 
     /*
