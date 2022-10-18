@@ -261,11 +261,13 @@ public class LinkedHashMap<K, V> <: Map<K, V> where K <: Hashable & Equatable<K>
      * @return Type of Int64
      * @since 0.28.4
      */
-    public func size(): Int64 {
-        if (this.list.size() != this.map.size()) {
-            throw RuntimeException("Internal error, inconsistent set size.")
+    public prop let size: Int64 {
+        get() {
+            if (this.list.size != this.map.size) {
+                throw Exception("Internal error, inconsistent set size.")
+            }
+            return this.list.size
         }
-        return this.list.size()
     }
 
     /**
@@ -275,7 +277,7 @@ public class LinkedHashMap<K, V> <: Map<K, V> where K <: Hashable & Equatable<K>
      * @since 0.28.4
      */
     public func isEmpty(): Bool {
-        return this.size() == 0
+        return this.size == 0
     }
 
     public func iterator(): Iterator<(K,V)> {
@@ -363,8 +365,10 @@ public class LinkedList<T> <: Collection<T> {
      * @return Int64 Return size value
      * @since 0.28.4
      */
-    public func size(): Int64 {
-        mySize
+    public prop let size: Int64 {
+        get () {
+            return mySize
+        }
     }
 
     /**

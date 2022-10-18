@@ -1,10 +1,10 @@
-// EXEC: cjc lib.o %f -o a.out
-// EXEC: ./a.out
+// EXEC: cjc %import-path %L %l %f
+// EXEC: ./main
 
 // list.insert(index: Int64, element: T):index取得边界索引时，插入的元素位置不符预期
 // https://gitee.com/HW-PLLab/eventbus/issues/I5NA66?from=project-issue
 
-import eventbus.*
+from eventbus import eventbus.*
 
 main() {
     let a = LinkedList<Int64>()
