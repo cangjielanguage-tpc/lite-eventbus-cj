@@ -1,7 +1,7 @@
-// EXEC: cjc lib.o %f -o a.out
-// EXEC: ./a.out
+// EXEC: cjc %import-path %L %l %f
+// EXEC: ./main
 
-import eventbus.*
+from eventbus import eventbus.*
 from std import collection.*
 
 main () {
@@ -51,19 +51,30 @@ main () {
     for (m in newMap){
         str4 = str4 + "${m[0]}=${m[1]},"
     }
-    println("clone: ${str4}") // 11=11,22=22,
+    if (str4 != "11=11,22=22,") {
+        return 1
+    }
+    
+    if (map[11] != 11) {
+        return 1
+    }
+    
+    if (map.keys().size != 2) {
+        return 1
+    }
+    
+    if (map.values().size != 2) {
+        return 1
+    }
+    
+    if (map.size != 2) {
+        return 1
+    }
 
-    println("[]: ${map[11]}") //11
-
-    println("keys: ${map.keys().size()}") //2
-
-    println("values: ${map.values().size()}") //2
-
-    println("size: ${map.size()}") //2
-
-    println("size: ${map.isEmpty()}") //false
+    if (map.isEmpty() != false) {
+        return 1
+    }
 
     map.iterator()
-
     return 0
 }

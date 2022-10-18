@@ -1,10 +1,10 @@
-// EXEC: cjc lib.o %f -o a.out
-// EXEC: ./a.out
+// EXEC: cjc %import-path %L %l %f
+// EXEC: ./main
 
 // 未经订阅事件直接发布该事件，缺少异常
 // https://gitee.com/HW-PLLab/eventbus/issues/I5N56V?from=project-issue
 
-import eventbus.*
+from eventbus import eventbus.*
 
 main() {
     try {

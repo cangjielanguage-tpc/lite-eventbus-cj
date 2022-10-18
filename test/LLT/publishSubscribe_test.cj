@@ -1,7 +1,7 @@
-// EXEC: cjc lib.o %f -o a.out
-// EXEC: ./a.out
+// EXEC: cjc %import-path %L %l %f
+// EXEC: ./main
 
-import eventbus.*
+from eventbus import eventbus.*
 
 main () {
     let eventbus = EventBus<String>()
