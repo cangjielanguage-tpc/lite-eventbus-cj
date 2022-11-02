@@ -23,7 +23,7 @@ public class LinkedHashMapTest{
         var entryV_2 = ArrayList<HashMap<String,Int64>>([HashMap<String,Int64>([("^_^",6512)])])
         var returnFlag :Int64 = 0
         try{
-            @Assert(mapIns_3.size(), 2)
+            @Assert(mapIns_3.size, 2)
             var mapIns_3_V1:Int64 = mapIns_3['\u{20BB7}'].x
             @Assert(mapIns_3_V1, 19)
             mapIns_3['\u{20BB7}'] = Struct_1(-21)
@@ -36,15 +36,15 @@ public class LinkedHashMapTest{
         }
 
         try{
-            @Assert(mapIns_1.size(), 1209000)
+            @Assert(mapIns_1.size, 1209000)
             var mapIns_1_V1 = mapIns_1[120926]
             @Assert(mapIns_1_V1, 120926)
             mapIns_1[2361]= -2361 //全参调用，key值重复，覆盖原有的value ::[](key: K, value!: V)
             @Assert(mapIns_1[2361],-2361)
-            @Assert(mapIns_1.size(), 1209000)
+            @Assert(mapIns_1.size, 1209000)
             mapIns_1[12090021] = -2361 //全参调用，key值无重复，新增一个entry ::[](key: K, value!: V)
             try{
-                @Assert(mapIns_1.size(),1209001)
+                @Assert(mapIns_1.size,1209001)
             }catch(e1:Exception){
                 returnFlag = -1
             }
@@ -57,9 +57,9 @@ public class LinkedHashMapTest{
         }
 
         try{
-            @Assert(mapIns_2.size(), 0)
+            @Assert(mapIns_2.size, 0)
             mapIns_2.putAll([(Cla_1(-71),entryV_2),(Cla_1(91),ArrayList<HashMap<String,Int64>>([HashMap<String,Int64>([("cangjie_test",-6019)])]) )]) //key重复
-            @Assert(mapIns_2.size(), 2)
+            @Assert(mapIns_2.size, 2)
             var mapIns_2_V1:Int64 = mapIns_2[Cla_1(-71)][0]["^_^"]
             @Assert(mapIns_2_V1, 6512)
             mapIns_2[Cla_1(91)][0]["cangjie_test"] = 3691

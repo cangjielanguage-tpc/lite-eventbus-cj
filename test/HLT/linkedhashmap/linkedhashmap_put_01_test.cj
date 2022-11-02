@@ -20,7 +20,7 @@ public class LinkedHashMapTest{
         var returnFlag :Int64 = 0
         try{
             var mapIns_1_V1 = mapIns_1.put(UInt64(8),Int32(80)).getOrThrow()
-            var mapIns_1_V2 = mapIns_1.put(UInt64(mapIns_basic.size() -1),Int32(18)).getOrThrow()
+            var mapIns_1_V2 = mapIns_1.put(UInt64(mapIns_basic.size -1),Int32(18)).getOrThrow()
             if(mapIns_1_V1 != 8 ){
                returnFlag = 1
             }

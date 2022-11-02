@@ -26,7 +26,7 @@ public class LinkedHashMapTest{
             var aa :Int32 = mapIns_1.get(120).getOrThrow()
             @Assert(aa, 120)
             var mapIns_1_V1 = mapIns_1.putAll(entryColl_1)
-            @Assert(mapIns_1.size(), 19000)
+            @Assert(mapIns_1.size, 19000)
             var bb :Int32 = mapIns_1.get(120).getOrThrow()
             @Assert(bb,-121)
         }catch(e1:Exception){
@@ -36,18 +36,18 @@ public class LinkedHashMapTest{
 
         try{
             var mapIns_2_V1 = mapIns_2.putAll(entryColl_2)
-            @Assert(mapIns_2.size(),2)
+            @Assert(mapIns_2.size,2)
         }catch(e2:Exception){
             returnFlag = -2
         }
 
         try{
             mapIns_3.putAll(entryColl_3)
-            if(mapIns_3.size() != 6004){
+            if(mapIns_3.size != 6004){
                returnFlag = 2
             }
             mapIns_3.putAll(HashMap<Char, Bool>())
-            @Assert(mapIns_3.size(),6004)
+            @Assert(mapIns_3.size,6004)
         }catch(e3:Exception){
             returnFlag = -3
         }

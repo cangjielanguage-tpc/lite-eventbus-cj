@@ -21,34 +21,34 @@ public class LinkedHashMapTest{
         var entryV_2 = ArrayList<HashMap<String,Int64>>([HashMap<String,Int64>([("^_^",6512)])])
         var returnFlag :Int64 = 0
         try{
-            @Assert(mapIns_1.size(), 1209000)
+            @Assert(mapIns_1.size, 1209000)
             var mapIns_1_V1 = mapIns_1.clear()
-            @Assert(mapIns_1.size(), 0)
+            @Assert(mapIns_1.size, 0)
         }catch(e1:Exception){
             returnFlag = -1
         }
         try{
-            @Assert(mapIns_2.size(), 0)
+            @Assert(mapIns_2.size, 0)
             mapIns_2.clear()
-            @Assert(mapIns_2.size(), 0)
+            @Assert(mapIns_2.size, 0)
             mapIns_2.putAll([(Cla_1(-71),entryV_2),(Cla_1(-71),ArrayList<HashMap<String,Int64>>([HashMap<String,Int64>([("cangjie_test",-6019)])]) )]) //key重复
-            @Assert(mapIns_2.size(), 1)
+            @Assert(mapIns_2.size, 1)
             mapIns_2.clear()
-            @Assert(mapIns_2.size(), 0)
+            @Assert(mapIns_2.size, 0)
         }catch(e2:Exception){
             returnFlag = -2
         }
         try{
-            @Assert(mapIns_3.size(), 2)
+            @Assert(mapIns_3.size, 2)
             var mapIns_3_V1 = mapIns_3.clear()
-            @Assert(mapIns_3.size(), 0)
+            @Assert(mapIns_3.size, 0)
         }catch(e3:Exception){
             returnFlag = -3
         }
         try{
-            @Assert(mapIns_4.size(), 1)
+            @Assert(mapIns_4.size, 1)
             var mapIns_4_V1 = mapIns_4.clear()
-            @Assert(mapIns_4.size(), 0)
+            @Assert(mapIns_4.size, 0)
         }catch(e4:Exception){
             returnFlag = -4
         }

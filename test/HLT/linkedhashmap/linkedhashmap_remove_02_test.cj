@@ -37,7 +37,7 @@ public class LinkedHashMapTest{
 
         try{
              mapIns_2.putAll([(Cla_1(-71),entryV_2),(Cla_1(-71),ArrayList<HashMap<String,Int64>>([HashMap<String,Int64>([("cangjie_test",-6019)])]) )]) //key重复
-             @Assert(mapIns_2.size(), 1)
+             @Assert(mapIns_2.size, 1)
              var mapIns_2_V1 = mapIns_2.remove(Cla_1(-71)).getOrThrow()[0]["cangjie_test"] //k重复 返回ArrayList<HashMap<String,Int64>>([HashMap<String,Int64>([("cangjie_test",-6019)])])
              @Assert(mapIns_2_V1,-6019)
         }catch(e2:Exception){
@@ -54,7 +54,7 @@ public class LinkedHashMapTest{
             if(mapIns_4_V1.x != 35){
                returnFlag = 1
             }
-            @Assert(mapIns_4.size(), 0)
+            @Assert(mapIns_4.size, 0)
         }catch(e4:Exception){
             returnFlag = -3
         }

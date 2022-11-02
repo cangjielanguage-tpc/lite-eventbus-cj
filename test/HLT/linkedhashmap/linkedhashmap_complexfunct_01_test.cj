@@ -24,14 +24,14 @@ public class LinkedHashMapTest{
         var entryV_2 = ArrayList<HashMap<String,Int64>>([HashMap<String,Int64>([("^_^",6512)])])
         var returnFlag :Int64 = 0
         try{
-            var mapIns_1_V1 = mapIns_1.size()
+            var mapIns_1_V1 = mapIns_1.size
             var mapIns_1_V2 = mapIns_1.isEmpty()
             @Assert(mapIns_1_V1, 1209000)
             @Assert(mapIns_1_V2, false)
             var a :Int64 = 0
             var r :Int64 = 0
             var it_1:Iterator<(UInt64,Int32)> = mapIns_1.iterator()
-            for(i in 0..mapIns_1.size() - 100000){
+            for(i in 0..mapIns_1.size - 100000){
                 a = Int64(it_1.next().getOrThrow()[1])
                 r += a
             }
@@ -43,18 +43,18 @@ public class LinkedHashMapTest{
         try{
             @Assert(mapIns_2.isEmpty(), true)
             mapIns_2.putAll([(Cla_1(-71),entryV_2),(Cla_1(-71),ArrayList<HashMap<String,Int64>>([HashMap<String,Int64>([("cangjie_test",-6019)])]) )]) //key重复
-            @Assert(mapIns_2.size(),1)
+            @Assert(mapIns_2.size,1)
         }catch(e2:Exception){
             returnFlag = -2
         }
 
         try{
-            @Assert(mapIns_3.size(), 2)
+            @Assert(mapIns_3.size, 2)
             @Assert(mapIns_3.isEmpty(), false)
             var aa :Int64 = 0
             var res :Int64 = 0
             var it_2:Iterator<(Char, Struct_1)> = mapIns_3.iterator()
-            for(i in 0..mapIns_3.size()){
+            for(i in 0..mapIns_3.size){
                 aa = it_2.next().getOrThrow()[1].x
                 res += aa
             }

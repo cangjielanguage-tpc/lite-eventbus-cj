@@ -38,21 +38,21 @@ public class LinkedListTest{
             b.putAll(mapIns_basic)
             listIns_3.append(b)
         }
-        for(i in 0..mapIns_basic.size()){
+        for(i in 0..mapIns_basic.size){
             listIns_1.append(it_1.next().getOrThrow())
             res1 += listIns_1.get(i)
         }
-       // println("res1:: ${listIns_1.size()}")
+       // println("res1:: ${listIns_1.size}")
         @Assert(res1, 720000600000)
-        @Assert(listIns_1.size(), 1200000)
-        var r1 :Int64 = listIns_1.size()
+        @Assert(listIns_1.size, 1200000)
+        var r1 :Int64 = listIns_1.size
         var r2 :UInt64 = 0
         var r3 :UInt64 = 0
         var r4 :UInt64 = 0
         var r5 :UInt64 = 0
          for(i in 0..r1){
             r2 = listIns_1.removeFirst()
-            r1 = listIns_1.size()
+            r1 = listIns_1.size
             if(r1 == 1199900){
                 r4 = listIns_1.getFirst()
                 r5 = listIns_1.getLast()
@@ -63,26 +63,26 @@ public class LinkedListTest{
         @Assert(r3, 4950)
         @Assert(r4, 101)
         @Assert(r5, 1200000)
-        @Assert(listIns_1.size(), 1199900)
+        @Assert(listIns_1.size, 1199900)
         /*###############++############*/
         var a1:Int64 = 0
         @Assert(listIns_2.getFirst(), 1)
         a1 = listIns_2.set(0,listIns_2.getLast() +1)
         @Assert(a1, 1)
         @Assert(listIns_2.getFirst(), 6)
-        @Assert(listIns_2.size(), 5)
+        @Assert(listIns_2.size, 5)
         listIns_2.insert(0,12)
         println("cvcxv:: ${listIns_2.toArray()}")
         if(listIns_2.getFirst() != 12){
             returnCode1 = -1
         }
-        @Assert(listIns_2.size(),6)
+        @Assert(listIns_2.size,6)
         listIns_2.insert(5,36)
         if(listIns_2.getLast() != 36){
             returnCode2 = -2
         }
         listIns_2.prepend(96)
-        @Assert(listIns_2.size(), 8)
+        @Assert(listIns_2.size, 8)
        // println("cvcxv:: ${listIns_2.toArray()}")
         @Assert(listIns_2.removeFirst(), 96)
         listIns_2.clear()

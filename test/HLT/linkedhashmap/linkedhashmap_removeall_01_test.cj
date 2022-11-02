@@ -23,9 +23,9 @@ public class LinkedHashMapTest{
         try{
             mapIns_1.putAll(entryColl_1)
             var bb = ArrayList<UInt64>(mapIns_1.keys())
-            @Assert(mapIns_1.size(), 18000)
+            @Assert(mapIns_1.size, 18000)
             mapIns_1.removeAll(bb)
-            @Assert(mapIns_1.size(),0)
+            @Assert(mapIns_1.size,0)
         }catch(e1:Exception){
             println("Exception::> ${e1}")
             returnFlag = -1
@@ -35,19 +35,19 @@ public class LinkedHashMapTest{
             var mapIns_2_V1 = mapIns_2.putAll(entryColl_2)
             var key_arr1:Array<UInt8> = Array<UInt8>([10,32])
             mapIns_2.removeAll(key_arr1)
-            @Assert(mapIns_2.size(),1)
+            @Assert(mapIns_2.size,1)
             @Assert(mapIns_2.getI(0).getOrThrow()[1],9.89)
         }catch(e2:Exception){
             returnFlag = -2
         }
         try{
             var key_arr2:Array<Char> = Array<Char>(['l','O'])
-            @Assert(mapIns_3.size(),0)
+            @Assert(mapIns_3.size,0)
             mapIns_3.removeAll(key_arr2)
-            @Assert(mapIns_3.size(),0)
+            @Assert(mapIns_3.size,0)
             mapIns_3.putAll([('\\',32.00 is Float64),('\u{20BB7}',false)])
             mapIns_3.removeAll(Array<Char>())
-            @Assert(mapIns_3.size(),2)
+            @Assert(mapIns_3.size,2)
         }catch(e3:Exception){
             returnFlag = -3
         }

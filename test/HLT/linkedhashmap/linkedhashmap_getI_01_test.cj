@@ -31,11 +31,11 @@ public class LinkedHashMapTest{
             returnFlag = -1
         }
         try{
-            var mapIns_2_V1 = mapIns_2.getI(mapIns_4.size()-1).getOrThrow()
+            var mapIns_2_V1 = mapIns_2.getI(mapIns_4.size-1).getOrThrow()
             if(mapIns_2_V1[0] != 11999 && mapIns_2_V1[1] != 11799){
                returnFlag = 2
             }
-            var mapIns_2_V2 = mapIns_2.getI(mapIns_4.size()).getOrThrow() //index越界
+            var mapIns_2_V2 = mapIns_2.getI(mapIns_4.size).getOrThrow() //index越界
         }catch(e2:Exception){
             @Assert("${e2}", "IndexOutOfBoundsException")
             returnFlag = 0

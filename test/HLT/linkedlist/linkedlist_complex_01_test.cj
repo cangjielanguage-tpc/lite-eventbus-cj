@@ -27,22 +27,22 @@ public class LinkedListTest{
     func testComplex_1(): Unit {
         var res1 :UInt64 = 0
         @Assert(listIns_1.isEmpty(), true)
-        for(i in 0..mapIns_basic.size()){
+        for(i in 0..mapIns_basic.size){
             listIns_1.append(it_1.next().getOrThrow())
             res1 += listIns_1.get(i)
         }
         //println("res1:: ${res1}")
-        @Assert(listIns_1.size(), 1200000)
+        @Assert(listIns_1.size, 1200000)
         @Assert(res1, 720000600000)
         var liData :UInt64 = 0
         var liDataR :UInt64 = 0
         var it_2 :Iterator<UInt64> = listIns_1.iterator()
-        for(i in 0..listIns_1.size()){
+        for(i in 0..listIns_1.size){
             liData = it_2.next().getOrThrow()
             if(liData % 2 == 0){
                 liDataR += liData
             }
-            if(i*1000 == listIns_1.size()){
+            if(i*1000 == listIns_1.size){
                 break
             }
         }
@@ -50,18 +50,18 @@ public class LinkedListTest{
         var liData2 :UInt64 = 0
         var liData3 :UInt64 = 0
         var it_3 :Iterator<UInt64> = listIns_1.iterator()
-        for(i in 0..listIns_1.size()){
+        for(i in 0..listIns_1.size){
             //调用LinkedListIterator::iterator()和next(),调用LinkedListIterator内部持有一个非公有的主构造器来构造LinkedListIterator对象实例
             liData2 = it_3.next().getOrThrow()
             liData3 += liData2
         }
         @Assert(liData3, 720000600000)
         listIns_1.clear()
-        @Assert(listIns_1.size(), 0)
+        @Assert(listIns_1.size, 0)
         /*###############++############*/
         var returnCode1 :Int64 = 0
         var returnCode2 :Int64 = 0
-        @Assert(listIns_2.size(), 0)
+        @Assert(listIns_2.size, 0)
         listIns_2.clear()
         try{
             try{
@@ -86,7 +86,7 @@ public class LinkedListTest{
         @Assert(listIns_2.isEmpty(), true)
         listIns_2.append(12.365)
         @Assert(listIns_2.get(0), 12.365)
-        @Assert(listIns_2.size(), 1)
+        @Assert(listIns_2.size, 1)
         listIns_2.clear()
         @Assert(returnFlag, 0)
     }

@@ -20,7 +20,7 @@ public class LinkedHashMapTest{
         var returnFlag :Int64 = 0
         try{
             var mapIns_1_V1 = mapIns_1.values()
-            @Assert(mapIns_1_V1.size(), 1209000)
+            @Assert(mapIns_1_V1.size, 1209000)
         }catch(e1:Exception){
             returnFlag = -1
         }
@@ -29,18 +29,18 @@ public class LinkedHashMapTest{
             @Assert(mapIns_2_V1.isEmpty(), true)
             mapIns_2.putAll([(Cla_1(-71),entryV_2),(Cla_1(-71),ArrayList<HashMap<String,Int64>>([HashMap<String,Int64>([("cangjie_test",-6019)])]) )]) //key重复
             var mapIns_2_V2 = mapIns_2.values()
-            @Assert(mapIns_2_V2.size(),1)
+            @Assert(mapIns_2_V2.size,1)
         }catch(e2:Exception){
             returnFlag = -2
         }
 
         try{
             var mapIns_3_V1 = mapIns_3.values()
-            @Assert(mapIns_3_V1.size(), 2)
+            @Assert(mapIns_3_V1.size, 2)
             var aa :Int64 = 0
             var res :Int64 = 0
             var it = mapIns_3_V1.iterator()
-            for(i in 0..mapIns_3.size()){
+            for(i in 0..mapIns_3.size){
                 aa = it.next().getOrThrow().x
                 res += aa
             }
