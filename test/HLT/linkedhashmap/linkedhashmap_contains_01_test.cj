@@ -39,7 +39,7 @@ public class LinkedHashMapTest{
             var resFlag :Bool
             var b:UInt8 =0
             var r:Int64 = 0
-            for(i in 0..mapIns_2.size()){
+            for(i in 0..mapIns_2.size){
                 k = mapIns_2.getI(i).getOrThrow()[0]
                 resFlag = mapIns_2.contains(k)
                 res = match(resFlag){

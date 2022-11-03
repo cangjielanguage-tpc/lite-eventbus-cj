@@ -46,7 +46,7 @@ public class LinkedListTest{
     func testComplex_1(): Unit {
         @Assert(listIns_1.isEmpty(), true)
         listIns_1.append(list_m1)
-        @Assert(listIns_1.size(),1)
+        @Assert(listIns_1.size,1)
         try{
             listIns_1.get(2) //越界
         }catch(e1:Exception){
@@ -62,7 +62,7 @@ public class LinkedListTest{
         }
         @Assert(listIns_1.get(0)[200],200)
         listIns_1.clear()
-        @Assert(listIns_1.size(),0)
+        @Assert(listIns_1.size,0)
         /*###############++############*/
         list_m2.putAll(list_m1)
         listIns_2.append(list_m2)
@@ -70,8 +70,8 @@ public class LinkedListTest{
         var it_1 :Iterator<LinkedHashMap<UInt64, Int32>> = listIns_2.iterator()
         var liData :Int32 = 0
         var liDataR :Int32 = 0
-        @Assert(listIns_2.size(),1)
-        for(i in 0..listIns_2.size()){
+        @Assert(listIns_2.size,1)
+        for(i in 0..listIns_2.size){
             try{
                 liData = it_1.next().getOrThrow()[UInt64(i+1)]
                 liDataR += liData
@@ -82,13 +82,13 @@ public class LinkedListTest{
         }
         @Assert(liDataR, 1)
         listIns_2.clear()
-        @Assert(listIns_2.size(), 0)
+        @Assert(listIns_2.size, 0)
         /*###############++############*/
         listIns_3.clear()
         for(i in 0..10){
             listIns_3.append(list_m3)
         }
-        @Assert(listIns_3.size(), 10)
+        @Assert(listIns_3.size, 10)
         @Assert(listIns_3.get(8), list_m3)
 
         /*###############++############*/
@@ -102,18 +102,18 @@ public class LinkedListTest{
         for(i in 0..10){
             listIns_4.append(list_m4)
         }
-        @Assert(listIns_4.size(), 10)
+        @Assert(listIns_4.size, 10)
 
         /*###############++############*/
         listIns_5.append(list_m5)
         listIns_6.append(list_m6)
         listIns_7.append(list_m7)
-        @Assert(listIns_5.size()+listIns_6.size()+listIns_7.size(),3)
+        @Assert(listIns_5.size+listIns_6.size+listIns_7.size,3)
         @Assert(listIns_5.get(0)[1].x == -694 && listIns_6.get(0)[1].x == 321 ,true)
         var listIns_8:LinkedList<(ArrayList<HashMap<String,Int64>>,Unit,LinkedList<(Cla_1,Struct_1,Enum_1)>,LinkedList<LinkedHashMap<UInt64, Int32>>)> =
         LinkedList<(ArrayList<HashMap<String,Int64>>,Unit,LinkedList<(Cla_1,Struct_1,Enum_1)>,LinkedList<LinkedHashMap<UInt64, Int32>>)>()
         listIns_8.append((list_m4,(),listIns_6,listIns_2))
-        @Assert(listIns_8.size(), 1)
+        @Assert(listIns_8.size, 1)
         @Assert(returnFlag, 0)
     }
 

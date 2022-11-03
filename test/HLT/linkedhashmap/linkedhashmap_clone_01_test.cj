@@ -21,7 +21,7 @@ public class LinkedHashMapTest{
 
         try{
             var targetMap_1 = sourceMapIns_1.clone()
-            @Assert(targetMap_1.size(), 1209000)
+            @Assert(targetMap_1.size, 1209000)
         }catch(e1:Exception){
             returnFlag = -1
         }
@@ -29,10 +29,10 @@ public class LinkedHashMapTest{
 
         try{
             var targetMap_2 = sourceMapIns_2.clone()
-            @Assert(targetMap_2.size(), 0)
+            @Assert(targetMap_2.size, 0)
             sourceMapIns_2.putAll([(Cla_1(-71),entryV_2),(Cla_1(-71),ArrayList<HashMap<String,Int64>>([HashMap<String,Int64>([("cangjie_test",-6019)])]) )]) //key重复
             var targetMap_3 = sourceMapIns_2.clone()
-            @Assert(targetMap_3.size(),1)
+            @Assert(targetMap_3.size,1)
         }catch(e2:Exception){
             returnFlag = -2
         }
@@ -41,9 +41,9 @@ public class LinkedHashMapTest{
             var cc :LinkedHashMap<Char,Struct_1>  = LinkedHashMap<Char,Struct_1>()
             cc.putAll([('J',Struct_1(98)),('K',Struct_1(19))])
             var targetMap_4 = cc.clone()
-            @Assert(targetMap_4.size(), 2)
+            @Assert(targetMap_4.size, 2)
             targetMap_4 = sourceMapIns_3.clone()
-            @Assert(targetMap_4.size(), 2)
+            @Assert(targetMap_4.size, 2)
             @Assert(targetMap_4.contains('J'),false)
             @Assert(targetMap_4.contains('\u{20BB7}'),true)
         }catch(e3:Exception){

@@ -22,7 +22,7 @@ public class LinkedHashMapTest{
             var k :UInt64 = 0
             var res :Int32 = 0
             var b:Int32 =0
-            for(i in 0..mapIns_1.size()- 1000){
+            for(i in 0..mapIns_1.size- 1000){
                 k = mapIns_1.getI(i).getOrThrow()[0]
                 res = mapIns_1.remove(k).getOrThrow() //remove后当前entry被删除，索引整体前移
                 b += res   //[0..1199]奇数项value值之和
@@ -33,7 +33,7 @@ public class LinkedHashMapTest{
                returnFlag = -1
            }
         try{
-            @Assert(mapIns_2.size(),0)
+            @Assert(mapIns_2.size,0)
             var mapIns_2_V1 = mapIns_2.remove(8).getOrThrow()
         }catch(e2:Exception){
             @Assert("${e2}","NoneValueException")

@@ -22,14 +22,14 @@ public class LinkedHashMapTest{
         var returnFlag :Int64 = 0
         try{
             var mapIns_1_V1 = mapIns_1.putAll([("entryV_Array<HashSet<Char>>",entryV_1),("entryV_Array<HashSet<Char>>_2",entryV_1)])
-            @Assert(mapIns_1.size(), 2)
+            @Assert(mapIns_1.size, 2)
         }catch(e1:Exception){
             returnFlag = -1
         }
 
         try{
              mapIns_2.putAll([(Cla_1(-71),entryV_2),(Cla_1(-71),ArrayList<HashMap<String,Int64>>([HashMap<String,Int64>([("cangjie_test",-6019)])]) )]) //key重复
-             @Assert(mapIns_2.size(), 1)
+             @Assert(mapIns_2.size, 1)
              var mapIns_2_V1:Int64 = mapIns_2.getI(0).getOrThrow()[1][0]["cangjie_test"]
              @Assert(mapIns_2_V1,-6019)
         }catch(e2:Exception){
@@ -38,14 +38,14 @@ public class LinkedHashMapTest{
 
         try{
             mapIns_3.putAll(HashMap<Struct_1, Unit>([(Struct_1(16),()),((Struct_1(91),()))]))
-            @Assert(mapIns_3.size(), 3)
+            @Assert(mapIns_3.size, 3)
         }catch(e3:Exception){
             returnFlag = -3
         }
 
         try{
             mapIns_4.putAll(HashMap<Enum_1, Cla_1>([(Enum_1.Week(32),Cla_1(-69))]))
-            @Assert(mapIns_4.size(), 1)
+            @Assert(mapIns_4.size, 1)
             var mapIns_4_V1:Int64 = mapIns_4.getI(0).getOrThrow()[1].x
             @Assert(mapIns_4_V1,-69)
         }catch(e3:Exception){

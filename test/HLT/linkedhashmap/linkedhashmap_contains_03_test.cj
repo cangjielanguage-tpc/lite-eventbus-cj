@@ -19,7 +19,7 @@ public class LinkedHashMapTest{
         var returnFlag :Int64 = 0
         var k:UInt64
         try{
-            k = mapIns_1.getI(mapIns_basic.size() -1).getOrThrow()[0]
+            k = mapIns_1.getI(mapIns_basic.size -1).getOrThrow()[0]
             var mapIns_1_V1:Bool = mapIns_1.contains(k)
             if(mapIns_1_V1 != true ){
                returnFlag = 1
@@ -28,7 +28,7 @@ public class LinkedHashMapTest{
             returnFlag = -1
         }
         try{
-            k = mapIns_1.getI(mapIns_basic.size() -1).getOrThrow()[0]
+            k = mapIns_1.getI(mapIns_basic.size -1).getOrThrow()[0]
             mapIns_1.remove(k)
             var mapIns_1_V2:Bool = mapIns_1.contains(k)
             if(mapIns_1_V2 == true){

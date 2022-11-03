@@ -22,10 +22,10 @@ public class LinkedHashMapTest{
         var returnFlag :Int64 = 0
         try{
             var mapIns_1_V1 = mapIns_1.putAll([("entryV_Array<HashSet<Char>>",entryV_1),("entryV_Array<HashSet<Char>>_2",entryV_1)])
-            @Assert(mapIns_1.size(), 2)
+            @Assert(mapIns_1.size, 2)
             var k_arr1:Array<String> = (["entryV_Array<HashSet<Char>>","entryV_Array<HashSet<Char>>_2"])
             mapIns_1.removeAll(k_arr1)
-            @Assert(mapIns_1.size(), 0)
+            @Assert(mapIns_1.size, 0)
         }catch(e1:Exception){
             returnFlag = -1
         }
@@ -35,11 +35,11 @@ public class LinkedHashMapTest{
              mapIns_2.putAll([(Cla_1(-71),entryV_2),(Cla_1(-71),ArrayList<HashMap<String,Int64>>([HashMap<String,Int64>([("cangjie_test",-6019)])]) )]) //key重复
              k_arrList1 = ArrayList<Cla_1>([Cla_1(701)]) //Cla_1(701)不包含于mapIns_2
              mapIns_2.removeAll(k_arrList1)
-             @Assert(mapIns_2.size(), 1)
+             @Assert(mapIns_2.size, 1)
              @Assert(mapIns_2.getI(0).getOrThrow()[1][0]["cangjie_test"],-6019)
              k_arrList1 = ArrayList<Cla_1>([Cla_1(-71)]) //Cla_1(-71)包含于mapIns_2
              mapIns_2.removeAll(k_arrList1)
-             @Assert(mapIns_2.size(), 0)
+             @Assert(mapIns_2.size, 0)
         }catch(e2:Exception){
             returnFlag = -2
         }
@@ -47,7 +47,7 @@ public class LinkedHashMapTest{
         try{
             var k_set1:HashSet<Struct_1> = HashSet<Struct_1>([Struct_1(16),Struct_1(-29),Struct_1(-23)]) //keys大于mapIns_3的key的全集，mapIns_3全部删除
             mapIns_3.removeAll(k_set1)
-            @Assert(mapIns_3.size(), 0)
+            @Assert(mapIns_3.size, 0)
         }catch(e3:Exception){
             returnFlag = -3
         }
@@ -55,7 +55,7 @@ public class LinkedHashMapTest{
         try{
             var k_set2:HashSet<Enum_1> = HashSet<Enum_1>([Enum_1.Week(-520)])
             mapIns_4.removeAll(k_set2)
-            @Assert(mapIns_4.size(), 0)
+            @Assert(mapIns_4.size, 0)
             try{
                 var mapIns_4_V1  = mapIns_4.get(Enum_1.Week(32)).getOrThrow()
             }catch(e4:Exception){

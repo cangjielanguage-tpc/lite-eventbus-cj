@@ -29,7 +29,7 @@ public class LinkedHashMapIteratorTest{
             var r3 :Int64 = 0
             var a3 :Int64 = 0
             var it_k2 = mapIns_2.iterator() //Iterator<Cla_1, ArrayList<HashMap<String,Int64>>>
-            for(i in 0..mapIns_2.size()){
+            for(i in 0..mapIns_2.size){
             if(i < 1){
                a3 = it_k2.next().getOrThrow()[1][0]["^_^"]
                r3 += a3
@@ -45,7 +45,7 @@ public class LinkedHashMapIteratorTest{
         var r :Int64 = 0
         try{
             var it_k = mapIns_1.iterator() //Iterator<(UInt64,Int32)>
-            for(i in 0..mapIns_1.size() -1000000){
+            for(i in 0..mapIns_1.size -1000000){
                 a = Int64(it_k.next().getOrThrow()[1])
                 r += a
             }

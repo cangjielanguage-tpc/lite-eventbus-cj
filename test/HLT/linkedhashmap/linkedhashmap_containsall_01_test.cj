@@ -50,7 +50,7 @@ public class LinkedHashMapTest{
         }
         try{
             var mapIns_3_V1:Bool = mapIns_3.containsAll(kSet)
-            println("size::> ${kSet.size()}")
+            println("size::> ${kSet.size}")
             if(mapIns_3_V1 != true){
                returnFlag = 4
             }
