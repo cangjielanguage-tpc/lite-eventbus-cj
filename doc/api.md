@@ -43,6 +43,31 @@ func subscribeOnce(eventName: String, callback: (T)-> Unit): Unit
 ```cangjie
 func clear(eventName: String): Unit
 ```
+
+##### func subscribeAsync
+
+异步订阅事件
+
+```cangjie
+func subscribeAsync(eventName: String, callback: (T)->Unit): Int64
+```
+
+##### func subscribeOnceAsync
+
+异步订阅一次
+
+```cangjie
+func subscribeOnceAsync(eventName: String, callback: (T)-> Unit): Unit
+```
+
+##### func waitSyncs
+
+等待所有异步完成
+
+```cangjie
+func waitSyncs(): Unit
+```
+
 #### class LinkedHashMap<K, V>
 
 ```
