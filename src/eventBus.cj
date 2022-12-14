@@ -22,7 +22,7 @@ public class EventBus<T> {
     private var callbackId: Int64 = 0
 
     // Subscribe only once flag.
-    private var flagOnce: HashMap<Int64, Bool> = HashMap<Int64, Bool>()
+    private var flagOnce: ArrayList<Int64> = ArrayList<Int64>()
 
     /*
      * The Function is init constructor
@@ -41,13 +41,12 @@ public class EventBus<T> {
      */
     public func publish(eventName: String, args: T): Unit{
         // Execute each callback function.
-        for(fn in this.eventObject[eventName]){
+        let fn = eventObject.get(eventName).getOrThrow()
+        if(fn.contains(1)){
             fn[1](args)
         }
-        for(id in flagOnce){
-            if(id[1]){
-                this.eventObject[eventName].remove(id[0])
-            }
+        if(flagOnce.contains(1)){
+            this.eventObject[eventName].remove(0)
         }
     }
 
@@ -69,8 +68,6 @@ public class EventBus<T> {
         }
 
         this.callbackId ++
-        this.flagOnce.put(this.callbackId, false)
-
         // Store subscriber's callback function.
         this.eventObject[eventName].put(this.callbackId, callback)
 
@@ -109,8 +106,7 @@ public class EventBus<T> {
         }
 
         this.callbackId ++
-        this.flagOnce.put(this.callbackId, true)
-
+        this.flagOnce.append(this.callbackId)
         // Store subscriber's callback function.
         this.eventObject[eventName].put(this.callbackId, callback)
     }
