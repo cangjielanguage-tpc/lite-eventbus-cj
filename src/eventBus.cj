@@ -23,7 +23,7 @@ public class EventBus<T> {
 
     // Subscribe only once flag.
     private var flagOnce: ArrayList<Int64> = ArrayList<Int64>()
-
+    private var waitSync: ArrayList<Future<Int64>> = ArrayList<Future<Int64>>()
     /*
      * The Function is init constructor
      *
@@ -42,8 +42,8 @@ public class EventBus<T> {
     public func publish(eventName: String, args: T): Unit{
         // Execute each callback function.
         let fn = eventObject.get(eventName).getOrThrow()
-        if(fn.contains(1)){
-            fn[1](args)
+        if(fn.contains(0)){
+            fn[0](args)
         }
         if(flagOnce.contains(1)){
             this.eventObject[eventName].remove(0)
@@ -127,5 +127,50 @@ public class EventBus<T> {
 
         // Clear specified events.
         this.eventObject.remove(eventName)
+    }
+
+    /**
+     * The Function is subscribeAsync
+     *
+     * @param eventName of String
+     * @param callback of (T)->Unit
+     *
+     * @return Type of Unit
+     * @since 0.34.3
+     */
+    public func subscribeAsync(eventName: String, callback: (T)->Unit): Unit{
+        let fut: Future<Int64> = spawn {
+            subscribe(eventName,callback)
+        }
+        waitSync.append(fut)
+    }
+
+     /**
+     * The Function is subscribeOnceAsync
+     *
+     * @param eventName of String
+     * @param callback of (T)->Unit
+     *
+     * @return Type of Unit
+     * @since 0.34.3
+     */
+    public func subscribeOnceAsync(eventName: String, callback: (T)->Unit): Unit{
+        let fut: Future<Int64> = spawn {
+            subscribeOnce(eventName,callback)
+            return callbackId
+        }
+        waitSync.append(fut)
+    }
+
+    /**
+     * The Function is waitSync
+     *
+     * @since 0.34.3
+     */
+    public func waitSyncs() {
+        for (f in waitSync) {
+        	f.getResult()
+        }
+        waitSync.clear()
     }
 }
