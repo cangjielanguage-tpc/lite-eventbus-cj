@@ -25,7 +25,7 @@ func subscribe(eventName: String, callback: (T)->Unit): Int64
 取消订阅事件
 
 ```cangjie
-func unSubscribe(eventName: String, id: Int64): Unit
+func unSubscribe(eventName: String): Unit
 ```
 
 ##### func subscribeOnce

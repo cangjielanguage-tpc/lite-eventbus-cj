@@ -25,9 +25,14 @@ main () {
     eventbus.publish("eventX", "hello  1")
 
     // 模块C 取消订阅
-    eventbus.unSubscribe("eventX", subscribeId)
+    eventbus.unSubscribe("eventX")
 
     // 再次发布事件 eventX
-    eventbus.publish("eventX", "hello  2")
-
+    try {
+        let eventbus = EventBus<String>()
+        eventbus.publish("eventX", "hello  2")
+    } catch (e:NoneValueException) {
+        return 0
+    }
+    return 1
 }

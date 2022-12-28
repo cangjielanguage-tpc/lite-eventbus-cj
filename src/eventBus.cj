@@ -16,14 +16,12 @@ package eventbus
 public class EventBus<T> {
 
     // Store event list.
-    private let eventObject = LinkedHashMap<String, HashMap<Int64,(T)->Unit>>()
+    private let eventObject = HashMap<String, (T)->Unit>()
 
-    // ID of the callback function list.
-    private var callbackId: Int64 = 0
 
     // Subscribe only once flag.
-    private var flagOnce: ArrayList<Int64> = ArrayList<Int64>()
-    private var waitSync: ArrayList<Future<Int64>> = ArrayList<Future<Int64>>()
+    private var flagOnce: ArrayList<String> = ArrayList<String>()
+    private var waitSync: ArrayList<Future<Unit>> = ArrayList<Future<Unit>>()
     /*
      * The Function is init constructor
      *
@@ -42,11 +40,9 @@ public class EventBus<T> {
     public func publish(eventName: String, args: T): Unit{
         // Execute each callback function.
         let fn = eventObject.get(eventName).getOrThrow()
-        if(fn.contains(0)){
-            fn[0](args)
-        }
-        if(flagOnce.contains(1)){
-            this.eventObject[eventName].remove(0)
+        fn(args)
+        if(flagOnce.contains(eventName)){
+            this.eventObject.remove(eventName)
         }
     }
 
@@ -58,20 +54,10 @@ public class EventBus<T> {
      *
      * @since 0.29.3
      */
-    public func subscribe(eventName: String, callback: (T)->Unit): Int64{
+    public func subscribe(eventName: String, callback: (T)->Unit): Unit{
 
-        if(!this.eventObject.contains(eventName)){
-            let list = HashMap<Int64,(T)->Unit>()
-            list.put(callbackId, callback)
-            this.eventObject.put(eventName, list)
-            return callbackId
-        }
-
-        this.callbackId ++
         // Store subscriber's callback function.
-        this.eventObject[eventName].put(this.callbackId, callback)
-
-        return this.callbackId
+        this.eventObject.put(eventName,callback)
         
     }
 
@@ -83,10 +69,10 @@ public class EventBus<T> {
      *
      * @since 0.29.3
      */
-    public func unSubscribe(eventName: String, id: Int64): Unit{
-        match (this.eventObject[eventName].remove(id)) {
+    public func unSubscribe(eventName: String): Unit{
+        match (this.eventObject.remove(eventName)) {
             case Some(v) => return ()
-            case None => throw NoneValueException("none key ${id}")
+            case None => throw NoneValueException("none key ")
         }
     }
 
@@ -99,16 +85,9 @@ public class EventBus<T> {
      * @since 0.29.3
      */
     public func subscribeOnce(eventName: String, callback: (T)-> Unit): Unit{
-        if(!this.eventObject.contains(eventName)){
-            let list = HashMap<Int64,(T)->Unit>()
-            list.put(callbackId, callback)
-            this.eventObject.put(eventName, list)
-        }
-
-        this.callbackId ++
-        this.flagOnce.append(this.callbackId)
+        this.flagOnce.append(eventName)
         // Store subscriber's callback function.
-        this.eventObject[eventName].put(this.callbackId, callback)
+        this.eventObject.put(eventName,callback)
     }
 
     /*
@@ -139,8 +118,9 @@ public class EventBus<T> {
      * @since 0.34.3
      */
     public func subscribeAsync(eventName: String, callback: (T)->Unit): Unit{
-        let fut: Future<Int64> = spawn {
+        let fut: Future<Unit> = spawn {
             subscribe(eventName,callback)
+            return
         }
         waitSync.append(fut)
     }
@@ -155,9 +135,9 @@ public class EventBus<T> {
      * @since 0.34.3
      */
     public func subscribeOnceAsync(eventName: String, callback: (T)->Unit): Unit{
-        let fut: Future<Int64> = spawn {
+        let fut: Future<Unit> = spawn {
             subscribeOnce(eventName,callback)
-            return callbackId
+            return
         }
         waitSync.append(fut)
     }
