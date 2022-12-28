@@ -9,7 +9,7 @@ from eventbus import eventbus.*
 main() {
     try {
         let eventbus = EventBus<String>()
-        eventbus.unSubscribe("event_Q", 123)
+        eventbus.unSubscribe("event_Q")
     } catch (e: NoneValueException) {
         return 0
     }

@@ -26,7 +26,7 @@ main () {
     eventbus2.subscribeOnceAsync("eventX", B)
     sleep(1000*1000)
     eventbus2.publish("eventX", "hello  3")
-    eventbus2.publish("eventX", "hello  4")
+    //eventbus2.publish("eventX", "hello  4")
 }
 
 
