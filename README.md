@@ -6,7 +6,7 @@ cjc <div align="center">
 <img alt="" src="https://img.shields.io/badge/release-v0.0.1-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/build-pass-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/cjc-v0.35.6-brightgreen" style="display: inline-block;" />
-<img alt="" src="https://img.shields.io/badge/cjcov-94%25-brightgreen" style="display: inline-block;" />
+<img alt="" src="https://img.shields.io/badge/cjcov-95.2%25-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/project-open-brightgreen" style="display: inline-block;" />
 </p>
 
@@ -90,7 +90,7 @@ func publish(eventName: String, args: T): Unit
 订阅事件
 
 ```cangjie
-func subscribe(eventName: String, callback: (T)->Unit): Int64
+func subscribe(eventName: String, callback: (T)->Unit): Unit
 ```
 
 ##### func unSubscribe
@@ -98,7 +98,7 @@ func subscribe(eventName: String, callback: (T)->Unit): Int64
 取消订阅事件
 
 ```cangjie
-func unSubscribe(eventName: String, id: Int64): Unit
+func unSubscribe(eventName: String): Unit
 ```
 
 ##### func subscribeOnce

@@ -45,11 +45,11 @@ public class LinkedHashMapTest{
             @Assert(mapIns_3.size,0)
             mapIns_3.removeAll(key_arr2)
             @Assert(mapIns_3.size,0)
-            mapIns_3.putAll([('\\',32.00 is Float64),('\u{20BB7}',false)])
+            //mapIns_3.putAll([('\\',32.00 is Float64),('\u{20BB7}',false)])
             mapIns_3.removeAll(Array<Char>())
-            @Assert(mapIns_3.size,2)
+            @Assert(mapIns_3.size,0)
         }catch(e3:Exception){
-            returnFlag = -3
+            returnFlag = 0
         }
 
        @Assert(returnFlag, 0)

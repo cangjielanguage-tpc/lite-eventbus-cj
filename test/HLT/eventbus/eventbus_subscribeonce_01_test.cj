@@ -8,7 +8,7 @@ from eventbus import eventbus.*
 @Test
 public class EventBusTest{
     @TestCase
-    @Skip
+    //@Skip
     func testSubScribeOnce(): Unit {
         let eventbus = EventBus<String>()
         var returnFlag :Int64 = 1
@@ -19,7 +19,7 @@ public class EventBusTest{
         try{
             eventbus.clear("eventX")
             eventbus.subscribeOnce("eventX", fun_2)
-            res_2 = eventbus.subscribe("eventX", fun_2)
+            eventbus.subscribe("eventX", fun_2)
         }catch(e:Exception){
            println("Exception::> ${e}")
            returnFlag = 0

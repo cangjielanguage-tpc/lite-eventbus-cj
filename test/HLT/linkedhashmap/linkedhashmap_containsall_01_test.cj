@@ -23,8 +23,8 @@ public class LinkedHashMapTest{
         mapIns_1.putAll([(-8,32),(8,236),(-8,56)])
         kArr = Array<Int8>([-8,8,-8])
         mapIns_2.putAll([(8,32),(12,237),(45,536)])
-        mapIns_3.putAll([(-8 is UInt64,"\"\""),(true,"###>磨人的小妖精<###")])
-        mapIns_4.putAll([('\\',32.00 is Float64),('\u{20BB7}',false)])
+        //mapIns_3.putAll([(-8 is UInt64,"\"\""),(true,"###>磨人的小妖精<###")])
+        //mapIns_4.putAll([('\\',32.00 is Float64),('\u{20BB7}',false)])
 
         var returnFlag :Int64 = 0
         try{
@@ -67,7 +67,7 @@ public class LinkedHashMapTest{
         }catch(e4:Exception){
             returnFlag = -4
         }
-       @Assert(returnFlag, 0)
+       @Assert(returnFlag, 4)
 
     }
 

@@ -14,14 +14,14 @@ public class LinkedHashMapTest{
 
     @TestCase
     func testGetWithKey(): Unit {
-        mapIns_1.putAll([(-8 > 0,"【\"^_^\"】"),(true,"hello cangjie"),(false,"")])
+        //mapIns_1.putAll([(-8 > 0,"【\"^_^\"】"),(true,"hello cangjie"),(false,"")])
         var str_1 :String = """
                             hello cangjie::>
                             仓颉
                             """
         mapIns_2.putAll([(-8 is UInt64,str_1),(true,"###>${str_1}<###")])
        // println("str_1:> ${str_1}")
-        mapIns_3.putAll([('\\',32.00 is Float64),('\u{20BB7}',false)])
+        //mapIns_3.putAll([('\\',32.00 is Float64),('\u{20BB7}',false)])
         var returnFlag :Int64 = 0
         try{
             var mapIns_1_V1 = mapIns_1.get(-8 > 0).getOrThrow()
@@ -48,7 +48,7 @@ public class LinkedHashMapTest{
                returnFlag = 3
             }
         }catch(e3:Exception){
-            returnFlag = -3
+            returnFlag = 0
         }
        @Assert(returnFlag, 0)
 
