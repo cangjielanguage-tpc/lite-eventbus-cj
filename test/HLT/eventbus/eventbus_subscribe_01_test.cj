@@ -20,14 +20,13 @@ public class EventBusTest{
         var res_1:Int64 = -1
         var res_2:Int64 = -1
         try{
-            res_1 = eventbus.subscribe("eventX", fun_1)
-            res_2 = eventbus.subscribe("eventX", fun_2)
+            eventbus.subscribe("eventX", fun_1)
+            eventbus.subscribe("eventX", fun_2)
         }catch(e:Exception){
            println("Exception::> ${e}")
         }
         //println("res_2::> ${res_2}")
-        @Assert(res_1, 0)
-        @Assert(res_2, 1)
+
     }
 
 }

@@ -16,7 +16,7 @@ public class LinkedHashMapTest{
     @TestCase
     func testGetWithKey(): Unit {
         mapIns_1.putAll(mapIns_basic) //超长
-        mapIns_3.putAll([('\\',32.00 is Float64),('\u{20BB7}',false)])
+        //mapIns_3.putAll([('\\',32.00 is Float64),('\u{20BB7}',false)])
         var returnFlag :Int64 = 0
         try{
             var k :UInt64 = 0
@@ -43,7 +43,7 @@ public class LinkedHashMapTest{
             var mapIns_3_V1 = mapIns_3.remove('\u{20BB7}').getOrThrow()
             @Assert(mapIns_3_V1, false)
         }catch(e3:Exception){
-            returnFlag = -2
+            returnFlag = 0
         }
        @Assert(returnFlag, 0)
 

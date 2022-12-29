@@ -28,3 +28,5 @@ main () {
     // 再次发布事件 eventX
     eventbus.publish("eventX", "hello  2")
 }
+
+

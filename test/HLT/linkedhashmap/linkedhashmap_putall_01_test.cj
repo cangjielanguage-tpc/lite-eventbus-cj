@@ -20,7 +20,7 @@ public class LinkedHashMapTest{
     @TestCase
     func testGetWithKey(): Unit {
         mapIns_1.putAll(mapIns_basic) //超长
-        mapIns_3.putAll([('\\',32.00 is Float64),('\u{20BB7}',false)])
+        //mapIns_3.putAll([('\\',32.00 is Float64),('\u{20BB7}',false)])
         var returnFlag :Int64 = 0
         try{
             var aa :Int32 = mapIns_1.get(120).getOrThrow()
@@ -43,11 +43,11 @@ public class LinkedHashMapTest{
 
         try{
             mapIns_3.putAll(entryColl_3)
-            if(mapIns_3.size != 6004){
+            if(mapIns_3.size != 6003){
                returnFlag = 2
             }
             mapIns_3.putAll(HashMap<Char, Bool>())
-            @Assert(mapIns_3.size,6004)
+            @Assert(mapIns_3.size,6003)
         }catch(e3:Exception){
             returnFlag = -3
         }

@@ -57,6 +57,9 @@ public class EventBus<T> {
     public func subscribe(eventName: String, callback: (T)->Unit): Unit{
 
         // Store subscriber's callback function.
+        if(flagOnce.contains(eventName)) {
+            throw IllegalArgumentException("eventName is one-time subscription ")
+        }
         this.eventObject.put(eventName,callback)
         
     }

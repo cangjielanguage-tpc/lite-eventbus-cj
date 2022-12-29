@@ -16,7 +16,7 @@ public class LinkedHashMapTest{
     @TestCase
     func testGetWithKey(): Unit {
         mapIns_1.putAll(mapIns_basic) //超长
-        mapIns_3.putAll([('\\',32.00 is Float64),('\u{20BB7}',false)])
+        //mapIns_3.putAll([('\\',32.00 is Float64),('\u{20BB7}',false)])
         var returnFlag :Int64 = 0
         try{
             var mapIns_1_V1 = mapIns_1.put(UInt64(8),Int32(80)).getOrThrow()

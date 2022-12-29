@@ -18,8 +18,8 @@ public class EventBusTest{
         try{
             //unSubscribe(eventName: String, id: Int64)::> id不存在
             eventbus.clear("eventX")
-            res_1 = eventbus.subscribe("eventX", fun_1)
-            eventbus.unSubscribe("eventX",res_1+12)
+            eventbus.subscribe("eventX", fun_1)
+            eventbus.unSubscribe("eventY")
         }catch(e:Exception){
            println("Exception::> ${e}")
            returnFlag = 0

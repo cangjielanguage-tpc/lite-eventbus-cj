@@ -1,0 +1,11 @@
+[
+    {
+        "Name": "eventbus",
+        "License": "Krasimir Tsonev",
+        "License File": "LICENSE",
+        "Version Number": "",
+        "Owner" : "",
+        "Upstream URL": "https://github.com/asaskevich/EventBus",
+        "Description": "Lightweight eventbus with async compatibility"
+    }
+]

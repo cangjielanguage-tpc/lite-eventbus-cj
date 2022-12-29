@@ -17,7 +17,7 @@ func publish(eventName: String, args: T): Unit
 订阅事件
 
 ```cangjie
-func subscribe(eventName: String, callback: (T)->Unit): Int64
+func subscribe(eventName: String, callback: (T)->Unit): Unit
 ```
 
 ##### func unSubscribe
@@ -49,7 +49,7 @@ func clear(eventName: String): Unit
 异步订阅事件
 
 ```cangjie
-func subscribeAsync(eventName: String, callback: (T)->Unit): Int64
+func subscribeAsync(eventName: String, callback: (T)->Unit): Unit
 ```
 
 ##### func subscribeOnceAsync
