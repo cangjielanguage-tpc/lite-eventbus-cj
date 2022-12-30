@@ -1,4 +1,4 @@
-cjc <div align="center">
+<div align="center">
 <h1>EventBus</h1>
 </div>
 
