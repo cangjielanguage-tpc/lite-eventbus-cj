@@ -9,7 +9,7 @@ from eventbus import eventbus.*
 main() {
     try {
         let eventbus = EventBus<String>()
-        eventbus.publish("event_Q", "123131233123")
+        eventbus.publish(6, "123131233123")
     } catch (e:NoneValueException) {
         return 0
     }

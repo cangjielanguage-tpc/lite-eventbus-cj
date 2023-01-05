@@ -9,8 +9,8 @@ from eventbus import eventbus.*
 main() {
     try {
         let eventbus = EventBus<String>()
-        eventbus.unSubscribe("event_Q")
-    } catch (e: NoneValueException) {
+        eventbus.unSubscribe(6)
+    } catch (e: IndexOutOfBoundsException) {
         return 0
     }
     return 1

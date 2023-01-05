@@ -22,15 +22,15 @@ main () {
     var subscribeId = eventbus.subscribe("eventX", C)
 
     // 发布事件 eventX
-    eventbus.publish("eventX", "hello  1")
+    eventbus.publish(subscribeId, "hello  1")
 
     // 模块C 取消订阅
-    eventbus.unSubscribe("eventX")
+    eventbus.unSubscribe(subscribeId)
 
     // 再次发布事件 eventX
     try {
         let eventbus = EventBus<String>()
-        eventbus.publish("eventX", "hello  2")
+        eventbus.publish(subscribeId, "hello  2")
     } catch (e:NoneValueException) {
         return 0
     }

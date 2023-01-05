@@ -17,12 +17,12 @@ main () {
     }
 
     // 订阅事件 eventX
-    eventbus.subscribe("eventX", A)
-    eventbus.subscribe("eventX", B)
-    eventbus.subscribe("eventX", C)
+    let str1 = eventbus.subscribe("eventX", A)
+    let str2 = eventbus.subscribe("eventX", B)
+    let str3 = eventbus.subscribe("eventX", C)
 
     // 发布事件 eventX
-    eventbus.publish("eventX", "hello")
+    eventbus.publish(str2, "hello")
 }
 
 

@@ -16,9 +16,10 @@ package eventbus
 public class EventBus<T> {
 
     // Store event list.
-    private let eventObject = HashMap<String, (T)->Unit>()
+    private var eventArray: ArrayList<(T)->Unit> = ArrayList<(T)->Unit>()
+    private var NameArray: ArrayList<String> = ArrayList<String>()
 
-
+    private var eventId: Int64 = 0
     // Subscribe only once flag.
     private var flagOnce: ArrayList<String> = ArrayList<String>()
     private var waitSync: ArrayList<Future<Unit>> = ArrayList<Future<Unit>>()
@@ -37,12 +38,13 @@ public class EventBus<T> {
      *
      * @since 0.29.3
      */
-    public func publish(eventName: String, args: T): Unit{
+    public func publish(eventID: Int64, args: T): Unit{
         // Execute each callback function.
-        let fn = eventObject.get(eventName).getOrThrow()
+        let fn = eventArray.get(eventID).getOrThrow()
         fn(args)
-        if(flagOnce.contains(eventName)){
-            this.eventObject.remove(eventName)
+        if(flagOnce.contains(NameArray[eventID])){
+            this.eventArray.remove(eventID)
+            this.NameArray.remove(eventID)
         }
     }
 
@@ -54,13 +56,16 @@ public class EventBus<T> {
      *
      * @since 0.29.3
      */
-    public func subscribe(eventName: String, callback: (T)->Unit): Unit{
+    public func subscribe(eventName: String, callback: (T)->Unit): Int64{
 
         // Store subscriber's callback function.
         if(flagOnce.contains(eventName)) {
             throw IllegalArgumentException("eventName is one-time subscription ")
         }
-        this.eventObject.put(eventName,callback)
+        NameArray.append(eventName)
+        this.eventArray.append(callback)
+        eventId ++
+        return eventId-1
         
     }
 
@@ -72,12 +77,10 @@ public class EventBus<T> {
      *
      * @since 0.29.3
      */
-    public func unSubscribe(eventName: String): Unit{
-        match (this.eventObject.remove(eventName)) {
-            case Some(v) => return ()
-            case None => throw NoneValueException("none key ")
-        }
-    }
+   public func unSubscribe(eventID: Int64): Unit{
+       this.eventArray.remove(eventID)
+       this.NameArray.remove(eventID)
+   }
 
     /*
      * The Function is subscribe only once
@@ -87,10 +90,11 @@ public class EventBus<T> {
      *
      * @since 0.29.3
      */
-    public func subscribeOnce(eventName: String, callback: (T)-> Unit): Unit{
+    public func subscribeOnce(eventName: String, callback: (T)-> Unit): Int64{
+        let callbackId: Int64 = this.subscribe(eventName,callback)
         this.flagOnce.append(eventName)
         // Store subscriber's callback function.
-        this.eventObject.put(eventName,callback)
+        return callbackId
     }
 
     /*
@@ -100,15 +104,17 @@ public class EventBus<T> {
      *
      * @since 0.29.3
      */
-    public func clear(eventName: String): Unit{
+    public func clear(eventName: String,eventID: Int64): Unit{
         // No event name is provided. All events are cleared by default.
-        if(!this.eventObject.contains(eventName)){
-            this.eventObject.clear()
+        if(!this.NameArray.contains(eventName)){
+            this.NameArray.clear()
+            this.eventArray.clear()
             return
         }
 
         // Clear specified events.
-        this.eventObject.remove(eventName)
+        this.NameArray.remove(eventID)
+        this.eventArray.remove(eventID)
     }
 
     /**
@@ -120,12 +126,13 @@ public class EventBus<T> {
      * @return Type of Unit
      * @since 0.34.3
      */
-    public func subscribeAsync(eventName: String, callback: (T)->Unit): Unit{
+    public func subscribeAsync(eventName: String, callback: (T)->Unit): Int64{
         let fut: Future<Unit> = spawn {
             subscribe(eventName,callback)
             return
         }
         waitSync.append(fut)
+        return eventId
     }
 
      /**
@@ -137,12 +144,13 @@ public class EventBus<T> {
      * @return Type of Unit
      * @since 0.34.3
      */
-    public func subscribeOnceAsync(eventName: String, callback: (T)->Unit): Unit{
+    public func subscribeOnceAsync(eventName: String, callback: (T)->Unit): Int64{
         let fut: Future<Unit> = spawn {
             subscribeOnce(eventName,callback)
             return
         }
         waitSync.append(fut)
+        return eventId
     }
 
     /**
@@ -157,3 +165,4 @@ public class EventBus<T> {
         waitSync.clear()
     }
 }
+
