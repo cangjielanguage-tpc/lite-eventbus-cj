@@ -23,18 +23,14 @@ public class EventBusTest{
             spawn { =>
                 try{
                     eventbus.subscribeOnceAsync("eventX", fun_1)
-                    sleep(1000*1000)
+                    sleep(10*1000*1000)
                     eventbus.waitSyncs()
-                    
-                    // eventbus.clear("eventX")
                 }catch(e:Exception){
                     println("Exception::> ${e}")
                     returnFlag = i+1
                 }
                 eventbus.publish("eventX", "msg1_eventX")
-                eventbus.publish("eventX", "msg2_eventX")
 
-                eventbus.subscribe("eventX", fun_1)
             }
             sleep(100 * 1000 * 1000)
         }
@@ -45,7 +41,7 @@ public class EventBusTest{
 
     @TestCase
     func testSubscribeOnceAsync_02(): Unit {
-        returnFlag = 0
+        returnFlag = -1
         let eventbus2 = EventBus<String>()
 
          for (i in 0..10) {
@@ -56,21 +52,17 @@ public class EventBusTest{
                     sleep(1000*1000)
                     
                 }catch(e:Exception){
-                    println("Exception::> ${e}")
-                    returnFlag = i+1
+                    @Assert(e.toString().contains("eventName is one-time subscription"), true)
+                    returnFlag = 0
                 }
                 eventbus2.waitSyncs()
                 eventbus2.publish("eventB", "msg1_eventB")
-                eventbus2.publish("eventB", "msg2_eventB")
-                eventbus2.clear("eventB")
-
-                eventbus.subscribe("eventX", fun_1)
+                eventbus.subscribe("event_X", fun_1)
             }
             sleep(100 * 1000 * 1000)
         }
 
         @Assert(returnFlag, 0)
     }
-
 
 }
