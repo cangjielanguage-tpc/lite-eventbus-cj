@@ -23,11 +23,11 @@ main () {
     list.append(66)
     list.insert(2,6)
 
-    let eventbus = EventBus<String>()
+    var eventbus = EventBus<String>()
     func B(str: String): Unit {
         println("模块B: " + str)
     }
-    eventbus.subscribeOnce("eventX", B)
+    let ssc9 = eventbus.subscribeOnce("eventX", B)
     try {
         let ssc3 =  eventbus.subscribe("eventX", B)
     } catch (e:Exception) {

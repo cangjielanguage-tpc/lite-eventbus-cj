@@ -9,34 +9,35 @@ from eventbus import eventbus.*
 public class EventBusTest{
     let eventbus = EventBus<String>()
     var lastStringEvent:String = ""
+    var CallID:Int64 = -1
     func fun_1(str: String): Unit {
         lastStringEvent = str
     }
 
     public override func beforeEach(): Unit {
-        eventbus.subscribe("eventX", fun_1)
+        CallID = eventbus.subscribe("eventX", fun_1)
     }
 
     public override func afterEach(): Unit {
-        eventbus.clear("eventX")
+        //eventbus.clear("eventX",CallID)
     }
-    
+
     @Bench[10]
     @TestCase
     func testEventBusPublish10(): Unit {
-        eventbus.publish("eventX", "hello")
+        eventbus.publish(CallID, "hello")
     }
 
     @Bench[100]
     @TestCase
     func testEventBusPublish100(): Unit {
-        eventbus.publish("eventX", "hello")
+        eventbus.publish(CallID, "hello")
     }
 
     @Bench[1000]
     @TestCase
     func testEventBusPublish1000(): Unit {
-        eventbus.publish("eventX", "hello")
+        eventbus.publish(CallID, "hello")
     }
 
 }

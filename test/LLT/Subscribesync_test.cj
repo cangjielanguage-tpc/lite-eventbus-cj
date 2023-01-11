@@ -13,19 +13,18 @@ main () {
         println("模块B")
     }
 
-    eventbus.subscribeAsync("eventX", A)
+    let str1 = eventbus.subscribeAsync("eventX", A)
     sleep(1000*1000)
-    // 发布事件 eventX
     eventbus.waitSyncs()
-    eventbus.publish("eventX", "hello  1")
-    eventbus.publish("eventX", "hello  2")
-    eventbus.clear("eventX")
-    eventbus.clear("eventB")
+    //eventbus.publish(str1, "hello  1")
+    //eventbus.publish(str1, "hello  2")
+    eventbus.clear("eventX",str1)
+    eventbus.clear("eventB",str1)
 
     let eventbus2 = EventBus<String>()
-    eventbus2.subscribeOnceAsync("eventX", B)
+    let str2 = eventbus2.subscribeOnceAsync("eventX", B)
     sleep(1000*1000)
-    eventbus2.publish("eventX", "hello  3")
+    eventbus2.publish(str2, "hello  3")
     //eventbus2.publish("eventX", "hello  4")
 }
 
