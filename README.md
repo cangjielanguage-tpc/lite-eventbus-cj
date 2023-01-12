@@ -128,12 +128,12 @@ cpm update
 cpm build
 ```
 
-### 示例
+### 使用说明
 
-示例描述
+#### 订阅发布功能示例
 
 ```cangjie
-import eventbus.*
+from eventbus import eventbus.*
 
 main () {
     let eventbus = EventBus<String>()
@@ -147,14 +147,11 @@ main () {
     func C(str: String): Unit {
         println("模块C")
     }
-
-    // 订阅事件 eventX
-    eventbus.subscribe("eventX", A)
-    eventbus.subscribe("eventX", B)
-    eventbus.subscribe("eventX", C)
-
-    // 发布事件 eventX
-    eventbus.publish("eventX", "hello")
+    
+    let str1 = eventbus.subscribe("eventX", A)
+    let str2 = eventbus.subscribe("eventX", B)
+    let str3 = eventbus.subscribe("eventX", C)
+    eventbus.publish(str2, "hello")
 }
 
 ```
@@ -162,12 +159,80 @@ main () {
 执行结果如下：
 
 ```shell
-Stdout : 模块A: hello
-Stdout : 模块B
-Stdout : 模块C
+模块B
 ```
 
+#### 一次订阅发布功能示例
 
+```cangjie
+from eventbus import eventbus.*
+
+main () {
+    let eventbus = EventBus<String>()
+
+    func A(str: String): Unit {
+        println("模块A: " + str)
+    }
+    func B(str: String): Unit {
+        println("模块B: " + str)
+    }
+    func C(str: String): Unit {
+        println("模块C: " + str)
+    }
+
+    let str1 = eventbus.subscribe("eventX", A)
+    //eventbus.subscribeOnce("eventX", B)
+    let str2 = eventbus.subscribeOnce("eventY", B)
+    let str3 = eventbus.subscribe("eventX", C)
+
+    eventbus.publish(str2, "hello  1")
+
+    eventbus.publish(str2, "hello  2")
+}
+
+```
+
+执行结果如下：
+
+```shell
+模块B: hello  1
+模块C: hello  2
+```
+
+#### 异步订阅发布功能示例
+
+```cangjie
+from eventbus import eventbus.*
+
+main () {
+    let eventbus = EventBus<String>()
+
+    func A(str: String): Unit {
+        println("模块A: " + str)
+    }
+    func B(str: String): Unit {
+        println("模块B")
+    }
+
+    let str1 = eventbus.subscribeAsync("eventX", A)
+    sleep(1000*1000)
+    eventbus.waitSyncs()
+    eventbus.clear("eventX",str1)
+    eventbus.clear("eventB",str1)
+
+    let eventbus2 = EventBus<String>()
+    let str2 = eventbus2.subscribeOnceAsync("eventX", B)
+    sleep(1000*1000)
+    eventbus2.publish(str2, "hello  3")
+}
+
+```
+
+执行结果如下：
+
+```shell
+模块B
+```
 
 ## <img alt="" src="./doc/assets/readme-icon-contribute.png" style="display: inline-block;" width=3%/>参与贡献
 

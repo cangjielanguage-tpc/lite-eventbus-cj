@@ -20,6 +20,7 @@ public class EventBus<T> {
     private var NameArray: ArrayList<String> = ArrayList<String>()
 
     private var eventId: Int64 = 0
+    private var flagOnceBool: Bool = false
     // Subscribe only once flag.
     private var flagOnce: ArrayList<String> = ArrayList<String>()
     private var waitSync: ArrayList<Future<Unit>> = ArrayList<Future<Unit>>()
@@ -42,9 +43,11 @@ public class EventBus<T> {
         // Execute each callback function.
         let fn = eventArray.get(eventID).getOrThrow()
         fn(args)
-        if(flagOnce.contains(NameArray[eventID])){
-            this.eventArray.remove(eventID)
-            this.NameArray.remove(eventID)
+        if(flagOnceBool) {
+            if(flagOnce.contains(NameArray[eventID])){
+                this.eventArray.remove(eventID)
+                this.NameArray.remove(eventID)
+            }
         }
     }
 
@@ -91,6 +94,7 @@ public class EventBus<T> {
      * @since 0.29.3
      */
     public func subscribeOnce(eventName: String, callback: (T)-> Unit): Int64{
+        flagOnceBool = true
         let callbackId: Int64 = this.subscribe(eventName,callback)
         this.flagOnce.append(eventName)
         // Store subscriber's callback function.
