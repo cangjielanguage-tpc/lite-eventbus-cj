@@ -95,10 +95,11 @@ public class EventBus<T> {
      */
     public func subscribeOnce(eventName: String, callback: (T)-> Unit): Int64{
         flagOnceBool = true
-        let callbackId: Int64 = this.subscribe(eventName,callback)
         this.flagOnce.append(eventName)
-        // Store subscriber's callback function.
-        return callbackId
+        NameArray.append(eventName)
+        this.eventArray.append(callback)
+        eventId ++
+        return eventId-1
     }
 
     /*
