@@ -17,7 +17,7 @@ public class EventBusTest{
         }
         var res_2:Int64 = -1
         try{
-            eventbus.clear("eventX")
+            eventbus.clear("eventX",0)
             eventbus.subscribeOnce("eventX", fun_2)
             eventbus.subscribe("eventX", fun_2)
         }catch(e:Exception){

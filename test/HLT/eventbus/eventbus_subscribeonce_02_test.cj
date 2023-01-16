@@ -12,13 +12,15 @@ public class EventBusTest{
     func testSubScribeOnce(): Unit {
         let eventbus = EventBus<String>()
         var returnFlag :Int64 = 0
+        var eventID_1 :Int64 = 0
+
         func fun_2(str: String): Unit {
             println("stack of fun_2")
         }
         var res_2:Int64 = -1
         try{
-            eventbus.subscribeOnce("eventX", fun_2)
-            eventbus.clear("eventX")
+            eventID_1 = eventbus.subscribeOnce("eventX", fun_2)
+            eventbus.clear("eventX",eventID_1)
             eventbus.subscribe("eventX", fun_2)
         }catch(e:Exception){
            println("Exception::> ${e}")
