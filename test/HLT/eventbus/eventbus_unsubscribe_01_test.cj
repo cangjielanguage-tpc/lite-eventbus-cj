@@ -11,18 +11,20 @@ public class EventBusTest{
     func testUnSubScribe(): Unit {
         let eventbus = EventBus<String>()
         var returnFlag :Int64 = 0
+        var eventID_1 :Int64 = 0
+
         func fun_1(str: String): Unit {
             println(str +"::>")
         }
         var res_1:Int64 = -1
         try{
-            eventbus.subscribe("eventX", fun_1)
-            eventbus.unSubscribe("eventY")
+            eventID_1 = eventbus.subscribe("eventX", fun_1)
+            eventbus.unSubscribe(eventID_1)
         }catch(e:Exception){
-           println("Exception::> ${e}")
+        //    println("Exception::> ${e}")
            returnFlag = 1
         }
-        @Assert(returnFlag, 1)
+        @Assert(returnFlag, 0)
     }
 
 }

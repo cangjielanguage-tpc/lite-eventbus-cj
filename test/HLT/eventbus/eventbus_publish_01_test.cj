@@ -8,6 +8,8 @@ from eventbus import eventbus.*
 @Test
 public class EventBusTest{
     let eventbus = EventBus<String>()
+    var eventID_1 :Int64 = 0
+    var eventID_2 :Int64 = 0
     @TestCase
     func testPublish(): Unit {
         var returnFlag :Int64 = 0
@@ -18,10 +20,11 @@ public class EventBusTest{
             println("stack of fun_2")
         }
         try{
-            eventbus.subscribe("eventX", fun_1)
-            eventbus.subscribe("eventX", fun_2)
+            eventID_1 =  eventbus.subscribe("eventX", fun_1)
+            eventID_2 =  eventbus.subscribe("eventX", fun_2)
             // 订阅事件后发布
-            eventbus.publish("eventX", "hello cangjie ,come on 得喂(#`O′)")
+            eventbus.publish(eventID_1, "hello cangjie ,come on 得喂(#`O′)")
+            eventbus.publish(eventID_2, "hello cangjie ,come on 得喂(#`O′)")
         }catch(e:Exception){
            println("Exception::> ${e}")
            returnFlag = 1

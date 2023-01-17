@@ -11,9 +11,10 @@ public class EventBusTest{
     func testPublish(): Unit {
         var returnFlag:Int64 = 1
         let eventbus = EventBus<String>()
+        var eventID_1 :Int64 = 0
         try{
             // 未订阅事件直接发布
-            eventbus.publish("event_Q", "hello cangjie come on 得喂(#`O′)")
+            eventbus.publish(eventID_1, "hello cangjie come on 得喂(#`O′)")
         }catch(e1:NoneValueException){
             //println("Exception ::> ${e1}")
             @Assert(e1.toString().contains("NoneValueException"),true)
