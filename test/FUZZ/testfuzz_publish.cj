@@ -12,10 +12,12 @@ func fun_1(str: String): Unit {
     println(str)
 }
 
+
 func call_fuzz(eventName:String,str1:String){
+    var eventID_1 :Int64 = 0
     let eventbus = EventBus<String>()
-    eventbus.subscribe(eventName, fun_1)
-    eventbus.publish(eventName, str1)
+    eventID_1 = eventbus.subscribe(eventName, fun_1)
+    eventbus.publish(eventID_1, str1)
 }
 
 func unboundTest():Unit{

@@ -16,7 +16,7 @@ func call_fuzz(eventName:String){
     let eventbus = EventBus<String>()
     var res_1:Int64 = -1
     res_1 = eventbus.subscribe(eventName, fun_1)
-    eventbus.unSubscribe(eventName,res_1)
+    eventbus.unSubscribe(res_1)
 }
 
 func unboundTest():Unit{
