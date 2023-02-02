@@ -3,7 +3,7 @@
 </div>
 
 <p align="center">
-<img alt="" src="https://img.shields.io/badge/release-v0.0.1-brightgreen" style="display: inline-block;" />
+<img alt="" src="https://img.shields.io/badge/release-v0.0.4-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/build-pass-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/cjc-v0.36.4-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/cjcov-95.2%25-brightgreen" style="display: inline-block;" />
@@ -121,11 +121,27 @@ func clear(eventName: String): Unit
 
 ### 编译
 
-编译描述和具体shell命令
+```shell
+git clone https://gitee.com/HW-PLLab/eventbus.git;
+git clone https://gitee.com/HW-PLLab/testJekins.git;
+cd eventbus;
+cp -r ../testJekins/src/ci_test .;
+python3 ci_test/main.py build;
+
+```
+
+### 安装
 
 ```shell
-cpm update
-cpm build
+# install cjc;
+source cangjie/envsetup.sh;
+cjc -v;
+```
+
+### 运行
+
+```shell
+python3 ci_test/main.py test;
 ```
 
 ### 使用说明
