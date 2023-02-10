@@ -117,7 +117,7 @@ func subscribeOnce(eventName: String, callback: (T)-> Unit): Unit
 func clear(eventName: String): Unit
 ```
 
-## <img alt="" src="./doc/assets/readme-icon-compile.png" style="display: inline-block;" width=3%/>编译执行
+## <img alt="" src="./doc/assets/readme-icon-compile.png" style="display: inline-block;" width=3%/>使用说明
 
 ### 编译
 
@@ -144,7 +144,7 @@ cjc -v;
 python3 ci_test/main.py test;
 ```
 
-### 使用说明
+### 功能示例
 
 #### 订阅发布功能示例
 
@@ -252,6 +252,4 @@ main () {
 
 ## <img alt="" src="./doc/assets/readme-icon-contribute.png" style="display: inline-block;" width=3%/>参与贡献
 
-主要写参与贡献的人以及个人主页链接
-
-[@chinesebear](https://gitee.com/chinesebear)[@Thanksyjj](https://gitee.com/Thanksyjj)[@liyanqing14](https://gitee.com/liyanqing14)
+欢迎给我们提交PR，欢迎给我们提交Issue，欢迎参与任何形式的贡献。
