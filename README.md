@@ -3,7 +3,7 @@
 </div>
 
 <p align="center">
-<img alt="" src="https://img.shields.io/badge/release-v0.0.4-brightgreen" style="display: inline-block;" />
+<img alt="" src="https://img.shields.io/badge/release-v0.0.5-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/build-pass-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/cjc-v0.36.4-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/cjcov-95.2%25-brightgreen" style="display: inline-block;" />
@@ -56,8 +56,7 @@
 │   ├── assets     
 │   ├── cjcov     
 │   ├── design.md  
-│   ├── proposal.md
-│   └── xxx_lib.md 
+│   └── feature_api.md 
 ├── src
 │    ├── eventBus.cj
 │    └── linkedHashMap.cj
@@ -67,82 +66,32 @@
     └── UT
 ```
 
-- `doc`是库的设计文档、提案、库的使用文档、LLT 用例覆盖率报告
+- `doc`存放库的设计文档、使用文档、需求文档、LLT 用例覆盖报告
 - `src`是库源码目录
-- `test`是存放测试用例，包括HLT用例、LLT 用例和UT用例
+- `test`存放 HLT 测试用例、LLT 自测用例和 UT 单元测试用例
 
 ### 接口说明
 
-主要是核心类和成员函数说明,详细见 [API](./doc/api.md)
+主要是核心类和成员函数说明,详细见 [API](./doc/feature_api.md)
 
-#### class EventBus
-
-##### func publish
-
-发布事件
-
-```cangjie
-func publish(eventName: String, args: T): Unit
-```
-
-##### func subscribe
-
-订阅事件
-
-```cangjie
-func subscribe(eventName: String, callback: (T)->Unit): Unit
-```
-
-##### func unSubscribe
-
-取消订阅事件
-
-```cangjie
-func unSubscribe(eventName: String): Unit
-```
-
-##### func subscribeOnce
-
-只订阅一次事件
-
-```cangjie
-func subscribeOnce(eventName: String, callback: (T)-> Unit): Unit
-```
-
-##### func clear
-
-清除事件
-
-```cangjie
-func clear(eventName: String): Unit
-```
 
 ## <img alt="" src="./doc/assets/readme-icon-compile.png" style="display: inline-block;" width=3%/>使用说明
 
 ### 编译
 
-```shell
-git clone https://gitee.com/HW-PLLab/eventbus.git;
-git clone https://gitee.com/HW-PLLab/testJekins.git;
-cd eventbus;
-cp -r ../testJekins/src/ci_test .;
-python3 ci_test/main.py build;
+1. <a id = "jump1">本项目编译运行方式<a>
 
-```
+    ```shell
+    git clone https://gitee.com/HW-PLLab/eventbus.git;
+    git clone https://gitee.com/HW-PLLab/testJekins.git;
+    cd eventbus;
+    cp -r ../testJekins/src/ci_test .;
 
-### 安装
+    python3 ci_test/main.py build   ---> 编译
+    python3 ci_test/main.py test;   ---> 执行 test/LLT 用例 
+    ```
 
-```shell
-# install cjc;
-source cangjie/envsetup.sh;
-cjc -v;
-```
-
-### 运行
-
-```shell
-python3 ci_test/main.py test;
-```
+    test/LLT 用例书写参考：https://gitee.com/HW-PLLab/cangjie-library-pages/wikis 的门禁测试脚本使用方式
 
 ### 功能示例
 
