@@ -3,7 +3,7 @@
   "organization": "kool",
   "name": "eventbus",
   "description": "eventbus",
-  "version": "1.0.0",
+  "version": "0.0.5",
   "requires": {},
   "package_requires": {},
   "foreign_requires": {},
