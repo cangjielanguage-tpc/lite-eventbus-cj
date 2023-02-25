@@ -78,7 +78,7 @@
 
 ### 编译
 
-1. <a id = "jump1">本项目编译运行方式<a>
+#### Linux编译
 
     ```shell
     git clone https://gitee.com/HW-PLLab/eventbus.git;
@@ -91,6 +91,12 @@
     ```
 
     test/LLT 用例书写参考：https://gitee.com/HW-PLLab/cangjie-library-pages/wikis 的门禁测试脚本使用方式
+
+#### Windows编译
+
+   ```
+   cpm build
+   ```
 
 ### 功能示例
 
