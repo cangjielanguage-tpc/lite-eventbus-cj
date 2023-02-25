@@ -26,7 +26,7 @@ public class EventBusTest{
                 try{
                     eventID_1 = eventbus.subscribeAsync("eventX", fun_1)
                     eventID_2 = eventbus.subscribeAsync("eventB", fun_2)
-                    sleep(1000*1000)
+                    sleep(1000*1000*1000)
                     eventbus.waitSyncs()
                 }catch(e:Exception){
                     println("Exception::> ${e}")
@@ -49,7 +49,7 @@ public class EventBusTest{
                 try{
                     eventID_1 = eventbus.subscribeAsync("eventX", fun_1)
                     eventID_2 = eventbus.subscribeAsync("eventB", fun_2)
-                    sleep(1000*1000)
+                    sleep(1000*1000*1000)
                     eventbus.waitSyncs()
                     eventbus.publish(eventID_1, "msg1_eventX")
                     eventbus.publish(eventID_2, "msg2_eventB")
