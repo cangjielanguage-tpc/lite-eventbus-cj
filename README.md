@@ -80,22 +80,18 @@
 
 #### Linux编译
 
-    ```shell
-    git clone https://gitee.com/HW-PLLab/eventbus.git;
-    git clone https://gitee.com/HW-PLLab/testJekins.git;
-    cd eventbus;
-    cp -r ../testJekins/src/ci_test .;
-
-    python3 ci_test/main.py build   ---> 编译
-    python3 ci_test/main.py test;   ---> 执行 test/LLT 用例 
-    ```
-
-    test/LLT 用例书写参考：https://gitee.com/HW-PLLab/cangjie-library-pages/wikis 的门禁测试脚本使用方式
+   ```
+    git clone https://gitee.com/HW-PLLab/eventbus.git ---> 拉取代码
+    cd eventbus ---> 进入到 eventbus 目录下
+    cpm build   ---> 编译
+   ```
 
 #### Windows编译
 
    ```
-   cpm build
+   git clone https://gitee.com/HW-PLLab/eventbus.git ---> 拉取代码
+   cd eventbus  ---> 进入到 eventbus 目录下
+   cpm build    ---> 编译 
    ```
 
 ### 功能示例
