@@ -17,12 +17,13 @@ func call_fuzz(eventName:String){
     let eventbus = EventBus<String>()
     eventID_1 = eventbus.subscribe(eventName, fun_1)
     eventbus.clear(eventName,eventID_1)
+    return
 }
 
 func unboundTest():Unit{
     var case_name = CString("Fuzz_EventBus.clear")
     unsafe{
-        DT_FUZZ_String(0,100000,case_name,0,call_fuzz)
+        DT_FUZZ_String(0,30000000,case_name,0,call_fuzz)
         case_name.free()
     }
 }
