@@ -1,5 +1,5 @@
 <div align="center">
-<h1>EventBus</h1>
+<h1>eventbus4cj</h1>
 </div>
 
 <p align="center">
@@ -18,11 +18,11 @@
 
 ### 特性
 
-- 🚀 简单但功能强大：EventBus是一个小型库，具有超级容易学习的API。
+- 🚀 简单但功能强大：eventbus4cj是一个小型库，具有超级容易学习的API。
 
-- 💪 事件和订阅程序继承：在EventBus中，面向对象范式应用于事件和订阅程序类。假设事件类A是B的超类。B类型的已发布事件也将被发布给对A感兴趣的订阅者。
+- 💪 事件和订阅程序继承：在eventbus4cj中，面向对象范式应用于事件和订阅程序类。假设事件类A是B的超类。B类型的已发布事件也将被发布给对A感兴趣的订阅者。
 
-- 🛠️ 可配置：要根据您的需求调整EventBus，您可以使用建造者模式(builder pattern)调整它的行为。
+- 🛠️ 可配置：要根据您的需求调整eventbus4cj，您可以使用建造者模式(builder pattern)调整它的行为。
 
 - 🌍 速度快，尤其是在做了优化之后
 
@@ -81,16 +81,16 @@
 #### Linux编译
 
    ```
-    git clone https://gitee.com/HW-PLLab/eventbus.git ---> 拉取代码
-    cd eventbus ---> 进入到 eventbus 目录下
+    git clone https://gitee.com/HW-PLLab/eventbus4cj.git ---> 拉取代码
+    cd eventbus ---> 进入到 eventbus4cj 目录下
     cpm build   ---> 编译
    ```
 
 #### Windows编译
 
    ```
-   git clone https://gitee.com/HW-PLLab/eventbus.git ---> 拉取代码
-   cd eventbus  ---> 进入到 eventbus 目录下
+   git clone https://gitee.com/HW-PLLab/eventbus4cj.git ---> 拉取代码
+   cd eventbus  ---> 进入到 eventbus4cj 目录下
    cpm build    ---> 编译 
    ```
 
@@ -99,7 +99,7 @@
 #### 订阅发布功能示例
 
 ```cangjie
-from eventbus import eventbus.*
+from eventbus4cj import eventbus4cj.*
 
 main () {
     let eventbus = EventBus<String>()
@@ -131,7 +131,7 @@ main () {
 #### 一次订阅发布功能示例
 
 ```cangjie
-from eventbus import eventbus.*
+from eventbus4cj import eventbus4cj.*
 
 main () {
     let eventbus = EventBus<String>()
@@ -168,7 +168,7 @@ main () {
 #### 异步订阅发布功能示例
 
 ```cangjie
-from eventbus import eventbus.*
+from eventbus4cj import eventbus4cj.*
 
 main () {
     let eventbus = EventBus<String>()

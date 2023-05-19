@@ -2,7 +2,7 @@
 // EXEC: ./main
 
 
-from eventbus import eventbus.*
+from eventbus4cj import eventbus4cj.*
 
 main() {
     let eventbus = EventBus<String>()
