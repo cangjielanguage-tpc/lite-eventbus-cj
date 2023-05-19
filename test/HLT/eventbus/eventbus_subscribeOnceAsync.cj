@@ -1,8 +1,8 @@
-// 3rd_party_lib:eventbus/build/eventbus
+// 3rd_party_lib:eventbus/build/eventbus4cj
 
 from std import collection.*
 from std import unittest.*
-from eventbus import eventbus.*
+from eventbus4cj import eventbus4cj.*
 from std import sync.*
 
 @Test

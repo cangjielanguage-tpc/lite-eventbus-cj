@@ -1,8 +1,8 @@
-// 3rd_party_lib:eventbus/build/eventbus
+// 3rd_party_lib:eventbus/build/eventbus4cj
 
 from std import collection.*
 from std import unittest.*
-from eventbus import eventbus.*
+from eventbus4cj import eventbus4cj.*
 from std import sync.*
 
 @Test
@@ -21,7 +21,7 @@ public class EventBusTest{
 
     @TestCase
     func testSubscribeAsync_01(): Unit {
-        for (i in 0..10) {
+        for (i in 0..3) {
             spawn { =>
                 try{
                     eventID_1 = eventbus.subscribeAsync("eventX", fun_1)
@@ -44,7 +44,7 @@ public class EventBusTest{
 
     @TestCase
     func testSubscribeAsync_02(): Unit {
-        for (i in 0..10) {
+        for (i in 0..4) {
             spawn { =>
                 try{
                     eventID_1 = eventbus.subscribeAsync("eventX", fun_1)

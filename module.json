@@ -1,8 +1,8 @@
 {
   "cjc_version": "0.37.2",
   "organization": "kool",
-  "name": "eventbus",
-  "description": "eventbus",
+  "name": "eventbus4cj",
+  "description": "eventbus4cj",
   "version": "0.0.5",
   "requires": {},
   "package_requires": {},
