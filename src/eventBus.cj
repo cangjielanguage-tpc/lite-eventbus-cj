@@ -165,7 +165,7 @@ public class EventBus<T> {
      */
     public func waitSyncs() {
         for (f in waitSync) {
-        	f.getResult()
+        	f.get()
         }
         waitSync.clear()
     }

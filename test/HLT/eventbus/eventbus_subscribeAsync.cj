@@ -1,9 +1,10 @@
-// 3rd_party_lib:eventbus/build/eventbus4cj
+// 3rd_party_lib:eventbus4cj/build/eventbus4cj
 
 from std import collection.*
 from std import unittest.*
 from eventbus4cj import eventbus4cj.*
-from std import sync.*
+from std import sync.sleep
+from std import time.Duration
 
 @Test
 public class EventBusTest{
@@ -26,7 +27,7 @@ public class EventBusTest{
                 try{
                     eventID_1 = eventbus.subscribeAsync("eventX", fun_1)
                     eventID_2 = eventbus.subscribeAsync("eventB", fun_2)
-                    sleep(1000*1000*1000)
+                    sleep(1000*1000*1000* Duration.nanosecond)
                     eventbus.waitSyncs()
                 }catch(e:Exception){
                     println("Exception::> ${e}")
@@ -36,7 +37,7 @@ public class EventBusTest{
                     eventbus.publish(eventID_2, "msg2_eventB")
                     // eventbus.clear("eventX")
             }
-            sleep(100 * 1000 * 1000)
+            sleep(100 * 1000 * 1000* Duration.nanosecond)
         }
 
         @Assert(returnFlag, 0)
@@ -49,7 +50,7 @@ public class EventBusTest{
                 try{
                     eventID_1 = eventbus.subscribeAsync("eventX", fun_1)
                     eventID_2 = eventbus.subscribeAsync("eventB", fun_2)
-                    sleep(1000*1000*1000)
+                    sleep(1000*1000*1000* Duration.nanosecond)
                     eventbus.waitSyncs()
                     eventbus.publish(eventID_1, "msg1_eventX")
                     eventbus.publish(eventID_2, "msg2_eventB")
@@ -59,7 +60,7 @@ public class EventBusTest{
                     returnFlag = i+1
                 }
             }
-            sleep(100 * 1000 * 1000)
+            sleep(100 * 1000 * 1000* Duration.nanosecond)
         }
 
         @Assert(returnFlag, 0)

@@ -1,4 +1,4 @@
-// 3rd_party_lib:eventbus/build/eventbus4cj
+// 3rd_party_lib:eventbus4cj/build/eventbus4cj
 package  pkg_1
 
 from std import collection.*

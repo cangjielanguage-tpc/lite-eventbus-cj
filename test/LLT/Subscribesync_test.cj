@@ -2,6 +2,8 @@
 // EXEC: ./main
 
 from eventbus4cj import eventbus4cj.*
+from std import sync.sleep
+from std import time.Duration
 
 main () {
     let eventbus = EventBus<String>()
@@ -14,7 +16,7 @@ main () {
     }
 
     let str1 = eventbus.subscribeAsync("eventX", A)
-    sleep(1000*1000)
+    sleep(1000*1000 * Duration.nanosecond)
     eventbus.waitSyncs()
     //eventbus.publish(str1, "hello  1")
     //eventbus.publish(str1, "hello  2")
@@ -23,7 +25,7 @@ main () {
 
     let eventbus2 = EventBus<String>()
     let str2 = eventbus2.subscribeOnceAsync("eventX", B)
-    sleep(1000*1000)
+    sleep(1000*1000* Duration.nanosecond)
     eventbus2.publish(str2, "hello  3")
     //eventbus2.publish("eventX", "hello  4")
 }

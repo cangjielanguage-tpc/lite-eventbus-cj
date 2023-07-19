@@ -1,9 +1,10 @@
-// 3rd_party_lib:eventbus/build/eventbus4cj
+// 3rd_party_lib:eventbus4cj/build/eventbus4cj
 
 from std import collection.*
 from std import unittest.*
 from eventbus4cj import eventbus4cj.*
-from std import sync.*
+from std import sync.sleep
+from std import time.Duration
 
 @Test
 public class EventBusTest{
@@ -24,9 +25,9 @@ public class EventBusTest{
         try{
             for (i in 0..10) {
                 eventID_1 = eventbus.subscribeOnceAsync("eventX", fun_1)
-                sleep(10*1000*1000)
+                sleep(10*1000*1000* Duration.nanosecond)
                 eventbus.waitSyncs()
-                sleep(100 * 1000 * 1000)
+                sleep(100 * 1000 * 1000* Duration.nanosecond)
                 eventbus.publish(eventID_1, "msg1_eventX")
                 eventbus.clear("eventX",eventID_1)
             }
@@ -48,11 +49,11 @@ public class EventBusTest{
         try{
             for (i in 0..10) {
                 eventID_2 = eventbus2.subscribeOnceAsync("eventB", fun_2)
-                sleep(1000*1000)
+                sleep(1000*1000* Duration.nanosecond)
                 eventbus2.subscribe("eventB", fun_2)
                 eventbus2.waitSyncs()
                 eventbus2.publish(eventID_2, "msg1_eventB")
-                sleep(100 * 1000 * 1000)
+                sleep(100 * 1000 * 1000* Duration.nanosecond)
             }
         }catch(e:Exception){
             @Assert(e.toString().contains("eventName is one-time subscription"), true)
