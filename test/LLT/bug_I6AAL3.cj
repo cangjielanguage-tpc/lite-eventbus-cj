@@ -3,6 +3,8 @@
 
 
 from eventbus4cj import eventbus4cj.*
+from std import sync.sleep
+from std import time.Duration
 
 main() {
     let eventbus = EventBus<String>()
@@ -13,7 +15,7 @@ main() {
      try{
         for (i in 0..10) {
             ID1 = eventbus.subscribeOnceAsync("eventX", fun_1)
-            sleep(10*1000*1000)
+            sleep(10*1000*1000* Duration.nanosecond)
             eventbus.waitSyncs()
             eventbus.publish(ID1-i, "msg1_eventX")
         }
