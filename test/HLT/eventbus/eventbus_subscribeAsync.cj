@@ -17,7 +17,7 @@ public class EventBusTest{
         println(str)
     }
     func fun_2(str: String): Unit {
-        println("stack of fun_2")
+        println("stack of fun_2"+str)
     }
 
     @TestCase
@@ -27,7 +27,7 @@ public class EventBusTest{
                 try{
                     eventID_1 = eventbus.subscribeAsync("eventX", fun_1)
                     eventID_2 = eventbus.subscribeAsync("eventB", fun_2)
-                    sleep(1000*1000*1000* Duration.nanosecond)
+                    sleep(Duration.nanosecond * 1000*1000*1000 )
                     eventbus.waitSyncs()
                 }catch(e:Exception){
                     println("Exception::> ${e}")
@@ -37,7 +37,7 @@ public class EventBusTest{
                     eventbus.publish(eventID_2, "msg2_eventB")
                     // eventbus.clear("eventX")
             }
-            sleep(100 * 1000 * 1000* Duration.nanosecond)
+            sleep(Duration.nanosecond *100 * 1000 * 1000)
         }
 
         @Assert(returnFlag, 0)
@@ -50,7 +50,7 @@ public class EventBusTest{
                 try{
                     eventID_1 = eventbus.subscribeAsync("eventX", fun_1)
                     eventID_2 = eventbus.subscribeAsync("eventB", fun_2)
-                    sleep(1000*1000*1000* Duration.nanosecond)
+                    sleep(Duration.nanosecond *1000*1000*1000)
                     eventbus.waitSyncs()
                     eventbus.publish(eventID_1, "msg1_eventX")
                     eventbus.publish(eventID_2, "msg2_eventB")
@@ -60,7 +60,7 @@ public class EventBusTest{
                     returnFlag = i+1
                 }
             }
-            sleep(100 * 1000 * 1000* Duration.nanosecond)
+            sleep(Duration.nanosecond *100 * 1000 * 1000)
         }
 
         @Assert(returnFlag, 0)

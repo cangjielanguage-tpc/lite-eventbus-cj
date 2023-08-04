@@ -10,10 +10,10 @@ main () {
         println("模块A: " + str)
     }
     func B(str: String): Unit {
-        println("模块B")
+        println("模块B" + str)
     }
     func C(str: String): Unit {
-        println("模块C")
+        println("模块C" + str)
     }
 
     // 订阅事件 eventX

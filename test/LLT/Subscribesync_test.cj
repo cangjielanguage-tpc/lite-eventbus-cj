@@ -12,11 +12,11 @@ main () {
         println("模块A: " + str)
     }
     func B(str: String): Unit {
-        println("模块B")
+        println("模块B"+ str)
     }
 
     let str1 = eventbus.subscribeAsync("eventX", A)
-    sleep(1000*1000 * Duration.nanosecond)
+    sleep(Duration.nanosecond * 1000*1000)
     eventbus.waitSyncs()
     //eventbus.publish(str1, "hello  1")
     //eventbus.publish(str1, "hello  2")
@@ -25,7 +25,7 @@ main () {
 
     let eventbus2 = EventBus<String>()
     let str2 = eventbus2.subscribeOnceAsync("eventX", B)
-    sleep(1000*1000* Duration.nanosecond)
+    sleep(Duration.nanosecond * 1000*1000)
     eventbus2.publish(str2, "hello  3")
     //eventbus2.publish("eventX", "hello  4")
 }

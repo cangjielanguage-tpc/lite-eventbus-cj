@@ -15,7 +15,7 @@ public class EventBusTest{
         var eventID_1 :Int64 = 0
 
         func fun_2(str: String): Unit {
-            println("stack of fun_2")
+            println("stack of fun_2"+ str)
         }
         var res_2:Int64 = -1
         try{

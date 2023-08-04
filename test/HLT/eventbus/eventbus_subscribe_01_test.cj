@@ -10,15 +10,13 @@ public class EventBusTest{
     @TestCase
     func testSubScribe(): Unit {
         let eventbus = EventBus<String>()
-        var returnFlag :Int64 = 0
+
         func fun_1(str: String): Unit {
             println(str)
         }
         func fun_2(str: String): Unit {
-            println("stack of fun_2")
+            println("stack of fun_2"+str)
         }
-        var res_1:Int64 = -1
-        var res_2:Int64 = -1
         try{
             eventbus.subscribe("eventX", fun_1)
             eventbus.subscribe("eventX", fun_2)

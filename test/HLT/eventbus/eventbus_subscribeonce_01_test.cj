@@ -13,9 +13,8 @@ public class EventBusTest{
         let eventbus = EventBus<String>()
         var returnFlag :Int64 = 1
         func fun_2(str: String): Unit {
-            println("stack of fun_2")
+            println("stack of fun_2"+str)
         }
-        var res_2:Int64 = -1
         try{
             eventbus.clear("eventX",0)
             eventbus.subscribeOnce("eventX", fun_2)

@@ -10,16 +10,16 @@ main () {
         println("模块A: " + str)
     }
     func B(str: String): Unit {
-        println("模块B")
+        println("模块B"+ str)
     }
     func C(str: String): Unit {
-        println("模块C")
+        println("模块C"+ str)
     }
 
     // 订阅事件 eventX
-    let str1 = eventbus.subscribe("eventX", A)
+    eventbus.subscribe("eventX", A)
     let str2 = eventbus.subscribe("eventX", B)
-    let str3 = eventbus.subscribe("eventX", C)
+    eventbus.subscribe("eventX", C)
 
     // 发布事件 eventX
     eventbus.publish(str2, "hello")
