@@ -16,7 +16,6 @@ public class EventBusTest{
         func fun_1(str: String): Unit {
             println(str)
         }
-        var res_2:Int64 = -1
         try{
             eventID_1 = eventbus.subscribe("event_X", fun_1)
             eventbus.clear("event_X",eventID_1)

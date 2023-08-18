@@ -17,7 +17,7 @@ public class EventBusTest{
             println(str)
         }
         func fun_2(str: String): Unit {
-            println("stack of fun_2")
+            println("stack of fun_2"+ str)
         }
         try{
             eventID_1 =  eventbus.subscribe("eventX", fun_1)

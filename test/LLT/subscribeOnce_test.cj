@@ -17,10 +17,10 @@ main () {
     }
 
     // 订阅事件 eventX
-    let str1 = eventbus.subscribe("eventX", A)
+    eventbus.subscribe("eventX", A)
     //eventbus.subscribeOnce("eventX", B)
     let str2 = eventbus.subscribeOnce("eventY", B)
-    let str3 = eventbus.subscribe("eventX", C)
+    eventbus.subscribe("eventX", C)
     println("--------ss------>${str2}")
     // 发布事件 eventX
     eventbus.publish(str2, "hello  1")

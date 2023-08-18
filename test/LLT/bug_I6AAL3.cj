@@ -15,7 +15,7 @@ main() {
      try{
         for (i in 0..10) {
             ID1 = eventbus.subscribeOnceAsync("eventX", fun_1)
-            sleep(10*1000*1000* Duration.nanosecond)
+            sleep(Duration.nanosecond * 10*1000*1000)
             eventbus.waitSyncs()
             eventbus.publish(ID1-i, "msg1_eventX")
         }
