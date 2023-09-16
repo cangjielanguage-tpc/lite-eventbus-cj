@@ -5,7 +5,7 @@
 <p align="center">
 <img alt="" src="https://img.shields.io/badge/release-v0.0.5-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/build-pass-brightgreen" style="display: inline-block;" />
-<img alt="" src="https://img.shields.io/badge/cjc-v0.39.5-brightgreen" style="display: inline-block;" />
+<img alt="" src="https://img.shields.io/badge/cjc-v0.39.7-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/cjcov-98.1%25-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/project-open-brightgreen" style="display: inline-block;" />
 </p>
@@ -169,7 +169,8 @@ main () {
 
 ```cangjie
 from eventbus4cj import eventbus4cj.*
-
+from std import sync.sleep
+from std import time.Duration
 main () {
     let eventbus = EventBus<String>()
 
@@ -181,14 +182,14 @@ main () {
     }
 
     let str1 = eventbus.subscribeAsync("eventX", A)
-    sleep(1000*1000)
+    sleep(Duration.nanosecond * 1000*1000)
     eventbus.waitSyncs()
     eventbus.clear("eventX",str1)
     eventbus.clear("eventB",str1)
 
     let eventbus2 = EventBus<String>()
     let str2 = eventbus2.subscribeOnceAsync("eventX", B)
-    sleep(1000*1000)
+    sleep(Duration.nanosecond * 1000*1000)
     eventbus2.publish(str2, "hello  3")
 }
 
