@@ -8,6 +8,9 @@
  */
 package eventbus4cj
 from std import collection.*
+
+
+
 /**
  * The class is EventBus<T>
  * @author Thanksyjj
