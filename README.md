@@ -201,6 +201,10 @@ main () {
 模块B
 ```
 
+## 开源协议
+
+- MIT
+
 ## <img alt="" src="./doc/assets/readme-icon-contribute.png" style="display: inline-block;" width=3%/>参与贡献
 
 欢迎给我们提交PR，欢迎给我们提交Issue，欢迎参与任何形式的贡献。
