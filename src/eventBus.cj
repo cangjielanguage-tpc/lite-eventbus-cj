@@ -7,7 +7,7 @@
  * This file is about eventbus.
  */
 package eventbus4cj
-from std import collection.*
+import std.collection.*
 
 
 

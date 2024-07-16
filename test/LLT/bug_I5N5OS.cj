@@ -4,7 +4,7 @@
 // unSubscribe(eventName: String, id: Int64)::取消订阅时id不存在时缺少异常
 // https://gitee.com/HW-PLLab/eventbus/issues/I5N5OS?from=project-issue
 
-from eventbus4cj import eventbus4cj.*
+import eventbus4cj.*
 
 main() {
     try {

@@ -1,10 +1,10 @@
-// 3rd_party_lib:eventbus4cj/build/eventbus4cj
+//3rd_party_lib:lite-eventbus-cj/target/release/eventbus4cj
 
-from std import collection.*
-from std import unittest.*
-from eventbus4cj import eventbus4cj.*
-from std import sync.sleep
-from std import time.Duration
+import std.collection.*
+import std.unittest.*
+import eventbus4cj.*
+import std.sync.sleep
+import std.time.Duration
 
 @Test
 public class EventBusTest{

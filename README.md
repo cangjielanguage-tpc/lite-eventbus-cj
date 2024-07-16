@@ -3,9 +3,9 @@
 </div>
 
 <p align="center">
-<img alt="" src="https://img.shields.io/badge/release-v0.0.5-brightgreen" style="display: inline-block;" />
+<img alt="" src="https://img.shields.io/badge/release-v0.0.1-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/build-pass-brightgreen" style="display: inline-block;" />
-<img alt="" src="https://img.shields.io/badge/cjc-v0.39.8-brightgreen" style="display: inline-block;" />
+<img alt="" src="https://img.shields.io/badge/cjc-v0.53.4-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/cjcov-98.1%25-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/project-open-brightgreen" style="display: inline-block;" />
 </p>
@@ -81,7 +81,7 @@
 #### Linux编译
 
    ```
-    git clone https://gitee.com/HW-PLLab/eventbus4cj.git ---> 拉取代码
+    git clone https://gitcode.com/Cangjie-TPC/lite-eventbus-cj.git ---> 拉取代码
     cd eventbus ---> 进入到 eventbus4cj 目录下
     cpm build   ---> 编译
    ```
@@ -89,7 +89,7 @@
 #### Windows编译
 
    ```
-   git clone https://gitee.com/HW-PLLab/eventbus4cj.git ---> 拉取代码
+   git clone https://gitcode.com/Cangjie-TPC/lite-eventbus-cj.git ---> 拉取代码
    cd eventbus  ---> 进入到 eventbus4cj 目录下
    cpm build    ---> 编译 
    ```
@@ -99,7 +99,7 @@
 #### 订阅发布功能示例
 
 ```cangjie
-from eventbus4cj import eventbus4cj.*
+import eventbus4cj.*
 
 main () {
     let eventbus = EventBus<String>()
@@ -131,7 +131,7 @@ main () {
 #### 一次订阅发布功能示例
 
 ```cangjie
-from eventbus4cj import eventbus4cj.*
+import eventbus4cj.*
 
 main () {
     let eventbus = EventBus<String>()
@@ -168,9 +168,9 @@ main () {
 #### 异步订阅发布功能示例
 
 ```cangjie
-from eventbus4cj import eventbus4cj.*
-from std import sync.sleep
-from std import time.Duration
+import eventbus4cj.*
+import std.sync.sleep
+import std.time.Duration
 main () {
     let eventbus = EventBus<String>()
 
