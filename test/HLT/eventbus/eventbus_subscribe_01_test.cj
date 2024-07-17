@@ -1,9 +1,9 @@
-// 3rd_party_lib:eventbus4cj/build/eventbus4cj
+//3rd_party_lib:lite-eventbus-cj/target/release/eventbus4cj
 package  pkg_1
 
-from std import collection.*
-from std import unittest.*
-from eventbus4cj import eventbus4cj.*
+import std.collection.*
+import std.unittest.*
+import eventbus4cj.*
 
 @Test
 public class EventBusTest{

@@ -2,9 +2,9 @@
 // EXEC: ./main
 
 
-from eventbus4cj import eventbus4cj.*
-from std import sync.sleep
-from std import time.Duration
+import eventbus4cj.*
+import std.sync.sleep
+import std.time.Duration
 
 main() {
     let eventbus = EventBus<String>()
