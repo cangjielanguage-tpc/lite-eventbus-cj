@@ -81,17 +81,13 @@
 #### Linux编译
 
    ```
-    git clone https://gitcode.com/Cangjie-TPC/lite-eventbus-cj.git ---> 拉取代码
-    cd eventbus ---> 进入到 eventbus4cj 目录下
-    cpm build   ---> 编译
+    cjpm build
    ```
 
 #### Windows编译
 
    ```
-   git clone https://gitcode.com/Cangjie-TPC/lite-eventbus-cj.git ---> 拉取代码
-   cd eventbus  ---> 进入到 eventbus4cj 目录下
-   cpm build    ---> 编译 
+    cjpm build
    ```
 
 ### 功能示例
@@ -147,7 +143,6 @@ main () {
     }
 
     let str1 = eventbus.subscribe("eventX", A)
-    //eventbus.subscribeOnce("eventX", B)
     let str2 = eventbus.subscribeOnce("eventY", B)
     let str3 = eventbus.subscribe("eventX", C)
 
