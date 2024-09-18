@@ -3,8 +3,6 @@
 import std.collection.*
 import std.unittest.*
 import eventbus4cj.*
-import std.sync.sleep
-import std.time.Duration
 
 @Test
 public class EventBusTest{

@@ -3,8 +3,6 @@
 
 
 import eventbus4cj.*
-import std.sync.sleep
-import std.time.Duration
 
 main() {
     let eventbus = EventBus<String>()
