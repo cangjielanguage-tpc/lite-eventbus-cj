@@ -48,8 +48,8 @@ public class EventBus<T> {
         fn(args)
         if(flagOnceBool) {
             if(flagOnce.contains(NameArray[eventID])){
-                this.eventArray.remove(eventID)
-                this.NameArray.remove(eventID)
+                this.eventArray.remove(at:eventID)
+                this.NameArray.remove(at:eventID)
             }
         }
     }
@@ -68,8 +68,8 @@ public class EventBus<T> {
         if(flagOnce.contains(eventName)) {
             throw IllegalArgumentException("eventName is one-time subscription ")
         }
-        NameArray.append(eventName)
-        this.eventArray.append(callback)
+        NameArray.add(eventName)
+        this.eventArray.add(callback)
         eventId ++
         return eventId-1
         
@@ -84,8 +84,8 @@ public class EventBus<T> {
      * @since 0.29.3
      */
    public func unSubscribe(eventID: Int64): Unit{
-       this.eventArray.remove(eventID)
-       this.NameArray.remove(eventID)
+       this.eventArray.remove(at:eventID)
+       this.NameArray.remove(at:eventID)
    }
 
     /*
@@ -98,9 +98,9 @@ public class EventBus<T> {
      */
     public func subscribeOnce(eventName: String, callback: (T)-> Unit): Int64{
         flagOnceBool = true
-        this.flagOnce.append(eventName)
-        NameArray.append(eventName)
-        this.eventArray.append(callback)
+        this.flagOnce.add(eventName)
+        NameArray.add(eventName)
+        this.eventArray.add(callback)
         eventId ++
         return eventId-1
     }
@@ -121,8 +121,8 @@ public class EventBus<T> {
         }
 
         // Clear specified events.
-        this.NameArray.remove(eventID)
-        this.eventArray.remove(eventID)
+        this.NameArray.remove(at:eventID)
+        this.eventArray.remove(at:eventID)
     }
 
     /**
@@ -139,7 +139,7 @@ public class EventBus<T> {
             subscribe(eventName,callback)
             return
         }
-        waitSync.append(fut)
+        waitSync.add(fut)
         return eventId
     }
 
@@ -157,7 +157,7 @@ public class EventBus<T> {
             subscribeOnce(eventName,callback)
             return
         }
-        waitSync.append(fut)
+        waitSync.add(fut)
         return eventId
     }
 
